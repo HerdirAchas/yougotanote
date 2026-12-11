@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You Got a Note</title>
+<meta name="claude:search" content="A personal word search puzzle maker. You type up to six hidden words and a secret message or link, pick a design and a difficulty, and get a link to send by WhatsApp or DM. The person who opens it drags across a small letter grid to find the words, then the message is revealed with confetti. Also called You Got a Note, a hidden-message greeting card or puzzle invitation.">
+<meta name="description" content="Someone hid a message for you. Find the words to reveal it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="You Got a Note">
+<meta property="og:title" content="You got a note 💌">
+<meta property="og:description" content="Someone hid a message for you. Find the words to reveal it.">
+<meta property="og:image" content="https://yougotanote.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yougotanote.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10213f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23ff4f6d%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2720%27 fill=%27white%27 text-anchor=%27middle%27%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+.t-midnight{--bg:#10213f;--bg2:#182d52;--tile:#fff8ee;--txt:#10213f;--ink:#fff8ee;--dim:#b9c4dc;--acc:#ff4f6d;--sel:#ffc83d;--line:#2a4272;--hf:Fredoka}
+.t-love{--bg:#b8183a;--bg2:#9c1230;--tile:#fff0f3;--txt:#5a0d1c;--ink:#fff;--dim:#ffd3db;--acc:#ffd23f;--sel:#ffd23f;--line:#d8506b;--hf:Fredoka}
+.t-party{--bg:#ffd23f;--bg2:#ffe27a;--tile:#fff;--txt:#1d1d1d;--ink:#1d1d1d;--dim:#5a4600;--acc:#ff3d7f;--sel:#3dd6ff;--line:#e0b400;--hf:Fredoka}
+.t-wedding{--bg:#f6f1ea;--bg2:#ebe2d4;--tile:#fff;--txt:#3b3226;--ink:#3b3226;--dim:#7b6e5c;--acc:#a8834a;--sel:#ead7ae;--line:#d6c7ae;--hf:"Playfair Display"}
+.t-sunset{--bg:#ff7a45;--bg2:#ff8e60;--tile:#fff7f0;--txt:#4a1d0b;--ink:#fff;--dim:#ffe4d6;--acc:#4b1f7a;--sel:#ffe14d;--line:#ffb08f;--hf:Fredoka}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh;transition:background .3s}
+h1,h2{font-family:var(--hf),Fredoka,sans-serif;line-height:1.05;margin:0}
+button,input,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 20px;font-weight:700}
+:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="t-midnight">
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1240px;margin:auto}
+.logo{font-family:Fredoka;font-weight:700;font-size:21px;display:flex;gap:8px;align-items:center;color:inherit;text-decoration:none}
+.logo i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#ff4f6d;font-style:normal;color:#fff;font-size:18px}
+#play .logo{opacity:.85;font-size:16px}#play .logo i{width:24px;height:24px;font-size:14px}
+</style>
+
+<style>
+#make{max-width:1240px;margin:auto;padding:8px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:860px){#make{grid-template-columns:minmax(0,1fr)}}
+.intro h1{font-family:Fredoka;font-size:clamp(32px,6vw,48px);font-weight:700;margin-bottom:10px}
+.intro p{color:var(--dim);margin:0 0 18px;max-width:46ch}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{background:var(--bg2);color:var(--ink);border:1px solid var(--line);font-weight:500;padding:0 16px}
+.presets button:hover{border-color:var(--sel)}
+.lab{display:block;font-weight:700;font-size:14px;margin:22px 0 8px}
+.lab span{font-weight:400;color:var(--dim)}
+input[type=text],input[type=url],textarea{width:100%;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+textarea{resize:vertical;min-height:84px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.wnote{font-size:13px;color:var(--dim);margin:6px 0 0}.wnote b{color:var(--sel)}
+.themes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:480px){.themes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sw{background:var(--bg);color:var(--ink);border:2px solid transparent;border-radius:14px;padding:10px 6px 8px;display:grid;gap:6px;justify-items:center;font-weight:600;font-size:13px;min-height:auto}
+.sw[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #ff4f6d}
+.mini{display:flex;gap:3px}.mini i{width:18px;height:18px;border-radius:4px;background:var(--tile);color:var(--txt);font:600 11px/18px Fredoka;font-style:normal;text-align:center}.mini i.a{background:var(--acc);color:#fff}
+.t-wedding .mini i.a,.t-party .mini i.a{color:#fff}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:5px}
+.seg button{background:transparent;color:var(--ink);border-radius:12px;padding:6px 8px;line-height:1.2;font-weight:700;font-size:15px}
+.seg button small{display:block;font-weight:400;font-size:12px;color:var(--dim);margin-top:2px}
+.seg button[aria-pressed=true]{background:#ff4f6d;color:#fff}.seg button[aria-pressed=true] small{color:#ffe0e6}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer;margin-top:14px}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:#ff4f6d}
+.go{background:#ff4f6d;color:#fff;margin-top:26px;width:100%;min-height:52px;font-size:17px}
+.go:hover{filter:brightness(1.08)}
+#out{margin-top:18px;background:var(--bg2);border:1px solid var(--sel);border-radius:16px;padding:16px}
+#out input{font-size:14px;margin:8px 0 12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns a,.btns button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none}
+.b1{background:var(--sel);color:#10213f}.b2{background:#25d366;color:#0b2b17}.b3{background:transparent;color:var(--ink);border:1px solid var(--line)!important}
+.note{font-size:13px;color:var(--dim);margin:10px 0 0}
+.ad{margin-top:28px;border:2px dashed var(--line);border-radius:14px;min-height:110px;display:grid;place-items:center;color:var(--dim);font-size:14px;text-align:center;padding:12px}
+#pvWrap{position:sticky;top:12px}
+@media(max-width:860px){#pvWrap{position:static;order:-1}}
+.pvHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--dim);font-size:14px}
+.pvHead button{background:transparent;color:var(--sel);padding:0 8px;min-height:36px}
+#pv{background:var(--bg);color:var(--ink);border-radius:24px;padding:22px 16px;box-shadow:0 0 0 1px #ffffff22;transition:background .3s}
+</style>
+<main id="make">
+  <section>
+    <div class="intro">
+      <h1>Hide a message in a word search.</h1>
+      <p>Pick up to 6 words, choose a design, and write what they’ll see at the end. They find the words, then your surprise pops up.</p>
+    </div>
+    <div class="presets" id="presets"></div>
+    <form id="form" autocomplete="off">
+      <label class="lab" for="words">Hidden words <span>— one per line, up to 6, max 10 letters each</span></label>
+      <textarea id="words" rows="5"></textarea>
+      <p class="wnote" id="wnote"></p>
+
+      <span class="lab">Design</span>
+      <div class="themes" id="themes"></div>
+
+      <span class="lab">Difficulty</span>
+      <div class="seg" id="diff"></div>
+      <label class="check"><input type="checkbox" id="mystery"> Mystery mode: hide the word list, show only letter blanks</label>
+
+      <div class="row">
+        <div><label class="lab" for="from">Your name <span>(optional)</span></label><input type="text" id="from" maxlength="30"></div>
+        <div><label class="lab" for="title">Headline they see</label><input type="text" id="title" maxlength="50"></div>
+      </div>
+      <label class="lab" for="msg">Message they see at the end</label>
+      <textarea id="msg" maxlength="400"></textarea>
+      <div class="row">
+        <div><label class="lab" for="link">Link button <span>(optional)</span></label><input type="url" id="link" placeholder="https://"></div>
+        <div><label class="lab" for="linkLabel">Button text</label><input type="text" id="linkLabel" maxlength="30" placeholder="Open the invite"></div>
+      </div>
+      <button class="go" type="submit">Create my link</button>
+    </form>
+    <div id="out" hidden>
+      <strong>Your note is ready</strong>
+      <input type="text" id="shareUrl" readonly aria-label="Puzzle link">
+      <div class="btns">
+        <button type="button" class="b1" id="copy">Copy link</button>
+        <a class="b2" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <button type="button" class="b3" id="open">Open as they’ll see it</button>
+      </div>
+      <p class="note">Everything lives inside the link itself, so no sign-up is needed. Tip: send it with no explanation, just “open this 🙂”.</p>
+    </div>
+    <aside class="ad">Ad space · 300×250<br>(placeholder: shown to creators, never inside the puzzle)</aside>
+  </section>
+  <section id="pvWrap">
+    <div class="pvHead"><span>Live preview, try it</span><button type="button" id="shuffle">Shuffle grid</button></div>
+    <div id="pv"></div>
+  </section>
+</main>
+
+<style>
+#play{max-width:520px;margin:auto;padding:0 16px 40px}
+#play .top{padding:14px 0}
+.pz h2{font-size:clamp(28px,7vw,40px);font-weight:700;text-align:center;margin:4px 0 6px}
+.pz .sub{text-align:center;color:var(--dim);margin:0 0 16px;font-size:15px}
+.grid{--w:min(440px,86vw);display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;background:var(--bg2);padding:8px;border-radius:18px;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 14px 40px #0004;max-width:440px;margin:auto}
+.grid div{aspect-ratio:1;display:grid;place-items:center;background:var(--tile);color:var(--txt);border-radius:8px;font-family:Fredoka,sans-serif;font-weight:600;font-size:calc(var(--w) / var(--n) * .48);transition:background .15s,color .15s,transform .15s}
+#pv .grid{--w:min(400px,80vw)}
+.grid div.s{background:var(--sel);color:#1d1d1d;transform:scale(1.07)}
+.grid div.f{color:#fff}
+.grid div.h{animation:pulse .5s 3}
+@keyframes pulse{50%{transform:scale(1.25);background:var(--sel)}}
+.chips{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips li{display:flex;gap:3px;align-items:center;padding:6px 12px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);font-family:Fredoka,sans-serif;font-weight:600;letter-spacing:.04em}
+.chips li b{display:inline-block;width:12px;height:16px;border-bottom:2px solid var(--dim)}
+.chips li.ok{color:#fff;border-color:transparent}
+.pzFoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--dim);font-size:14px;max-width:440px;margin-inline:auto}
+.pzFoot button{background:transparent;color:var(--ink);border:1px solid var(--line);min-height:40px;padding:0 16px}
+</style>
+<main id="play" hidden><header class="top"><a class="logo" href="#" id="home"><i>N</i>You Got a Note</a></header><div id="board"></div></main>
+
+<style>
+#done{position:fixed;inset:0;background:#0b1226d9;display:grid;place-items:center;padding:20px;z-index:10}
+#done .card{background:var(--tile);color:var(--txt);border-radius:24px;padding:30px 24px;max-width:440px;width:100%;text-align:center;animation:pop .5s cubic-bezier(.2,1.6,.4,1);box-shadow:0 0 0 6px var(--acc)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+#done small{display:block;font-weight:700;color:var(--acc);font-size:14px;margin-bottom:10px}
+.t-love #done small,.t-party #done small,.t-sunset #done small{color:var(--txt)}
+#done .m{font-family:var(--hf),Fredoka,sans-serif;font-weight:600;font-size:clamp(24px,6vw,32px);line-height:1.2;white-space:pre-wrap;overflow-wrap:anywhere}
+#done .by{margin:12px 0 0;opacity:.7}
+#done .acts{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+#done .acts a,#done .acts button{display:flex;justify-content:center;align-items:center;min-height:50px;border-radius:999px;font-weight:700;text-decoration:none}
+#doneLink{background:var(--acc);color:#fff}
+.t-love #doneLink{background:#b8183a}
+#again{background:transparent;color:var(--txt);border:1px solid currentColor}
+#own{color:var(--txt);font-size:14px}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:11}
+</style>
+<div id="done" hidden role="dialog" aria-modal="true" aria-labelledby="doneMsg">
+  <div class="card">
+    <small>You found them all</small>
+    <div class="m" id="doneMsg"></div>
+    <p class="by" id="doneBy"></p>
+    <div class="acts">
+      <a id="doneLink" target="_blank" rel="noopener" hidden></a>
+      <button type="button" id="again">See the puzzle again</button>
+      <a href="#" id="own">Make your own note →</a>
+    </div>
+  </div>
+</div>
+<canvas id="fx"></canvas>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const THEMES=[
+ {id:'midnight',n:'Midnight',col:['#ff4f6d','#f59e0b','#3aa0e8','#9b6bff','#ff7a3d','#e04fb0']},
+ {id:'love',n:'Love',col:['#e0245e','#ff8c42','#8e44ad','#d81b60','#f06292','#c2185b']},
+ {id:'party',n:'Party',col:['#ff3d7f','#7b5cff','#00a6ed','#ff7a00','#e0218a','#2ec4b6']},
+ {id:'wedding',n:'Wedding',col:['#a8834a','#8a9fb3','#c97b84','#9b7bb0','#c99a5b','#6b7f99']},
+ {id:'sunset',n:'Sunset',col:['#4b1f7a','#e5383b','#1d4e89','#c2185b','#7b2cbf','#0a9396']}
+];
+const DIFF=[
+ {n:'Super easy',d:'Across & down',dirs:[[0,1],[1,0]],k:1.4,pad:0,min:5},
+ {n:'Easy',d:'Plus diagonals',dirs:[[0,1],[1,0],[1,1]],k:1.9,pad:1,min:6},
+ {n:'A bit tricky',d:'Any direction',dirs:[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]],k:2.5,pad:2,min:8}
+];
+const FILL='ABCDEFGHIKLMNOPRSTUWY';
+const PRESETS=[
+ {n:'Proposal',t:'I hid something for you',w:'Will\nYou\nMarry\nMe',m:'Will you marry me?',ll:'',th:1},
+ {n:'Miss you',t:'Find the 3 words',w:'Miss\nYou\nLots',m:'I miss you so much. Call me tonight?',ll:'',th:0},
+ {n:'Invitation',t:'You got a note',w:'Party\nSaturday\nRooftop\nInvited',m:'You’re invited to my birthday on the rooftop, Saturday at 8pm!',ll:'See the invite',th:2},
+ {n:'Wedding',t:'Save the date',w:'Wedding\nJune\nDiani\nBeach',m:'We’re getting married! Save the date: June, on the beach in Diani.',ll:'RSVP here',th:3},
+ {n:'You’re amazing',t:'A little puzzle for you',w:'You\nAre\nAmazing',m:'Just a reminder that you are amazing.',ll:'',th:4}
+];
+const MAXW=6,MAXL=10;
+const norm=w=>w.toUpperCase().replace(/[^\p{L}]/gu,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>{try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:''}catch(e){return ''}};
+const th=d=>THEMES[d.th]||THEMES[0];
+function rng(s){return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+function build(ws,seed,dl){
+  const R=rng(seed),L=DIFF[dl]||DIFF[1],D=L.dirs;
+  let N=Math.min(12,Math.max(L.min,Math.max(...ws.map(w=>w.length))+L.pad,Math.ceil(Math.sqrt(ws.join('').length*L.k))));
+  for(let a=0;a<80;a++){
+    if(a&&a%12===0&&N<12)N++;
+    const g=Array.from({length:N},()=>Array(N).fill('')),pos=[];let ok=true;
+    const order=ws.map((w,i)=>i).sort((x,y)=>ws[y].length-ws[x].length);
+    for(const i of order){
+      const w=ws[i];let placed=false;
+      for(let k=0;k<500&&!placed;k++){
+        const [dr,dc]=D[R()*D.length|0],r=R()*N|0,c=R()*N|0,cells=[];
+        for(let j=0;j<w.length;j++){const rr=r+dr*j,cc=c+dc*j;if(rr<0||cc<0||rr>=N||cc>=N||(g[rr][cc]&&g[rr][cc]!==w[j])){cells.length=0;break}cells.push([rr,cc])}
+        if(cells.length===w.length){cells.forEach(([rr,cc],j)=>g[rr][cc]=w[j]);pos[i]=cells;placed=true}
+      }
+      if(!placed){ok=false;break}
+    }
+    if(ok){for(const row of g)for(let c=0;c<N;c++)if(!row[c])row[c]=FILL[R()*FILL.length|0];return{N,g,pos}}
+  }
+  return null;
+}
+
+function enc(o){const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/=+$/,'').replace(/\+/g,'-0').replace(/\//g,'-1')}
+function dec(s){s=s.replace(/-0/g,'+').replace(/-1/g,'/');const bin=atob(s);return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))))}
+const cleanWords=w=>(w||[]).filter(x=>{const n=norm(x).length;return n>1&&n<=MAXL}).slice(0,MAXW);
+
+function mount(el,d,onDone){
+  const labels=cleanWords(d.w),ws=labels.map(norm),COL=th(d).col;
+  if(!ws.length){el.innerHTML='<p class="sub" style="text-align:center">Add at least one word to see the puzzle.</p>';return}
+  const P=build(ws,d.s,d.dl??1);
+  if(!P){el.innerHTML='<p class="sub" style="text-align:center">Those words don’t fit. Try shorter or fewer words.</p>';return}
+  const found=new Set(),N=P.N,n=ws.length;
+  el.innerHTML=`<div class="pz"><h2>${esc(d.t||'You got a note')}</h2>
+  <p class="sub">${d.f?'From '+esc(d.f)+' · ':''}Find the ${n===1?'hidden word':n+' hidden words'}. Drag across the letters.</p>
+  <div class="grid" style="--n:${N}">${P.g.flat().map(l=>`<div>${l}</div>`).join('')}</div>
+  <ul class="chips">${labels.map((w,i)=>`<li>${d.h?ws[i].split('').map(()=>'<b></b>').join(''):esc(w.toUpperCase())}</li>`).join('')}</ul>
+  <div class="pzFoot"><span class="cnt">0 of ${n} found</span><button type="button" class="hint">Hint</button></div></div>`;
+  const g=el.querySelector('.grid'),cells=[...g.children],chips=el.querySelectorAll('.chips li');
+  const C=(r,c)=>cells[r*N+c],cl=v=>Math.max(0,Math.min(N-1,v));
+  const at=e=>{const b=g.getBoundingClientRect(),p=8;return[cl(Math.floor((e.clientY-b.top-p)/(b.height-2*p)*N)),cl(Math.floor((e.clientX-b.left-p)/(b.width-2*p)*N))]};
+  function line(a,b){
+    const dr=b[0]-a[0],dc=b[1]-a[1];if(!dr&&!dc)return[a];
+    const ang=Math.round(Math.atan2(dr,dc)/(Math.PI/4))*Math.PI/4,sr=Math.round(Math.sin(ang)),sc=Math.round(Math.cos(ang)),len=Math.max(Math.abs(dr),Math.abs(dc)),out=[];
+    for(let i=0;i<=len;i++){const r=a[0]+sr*i,c=a[1]+sc*i;if(r<0||c<0||r>=N||c>=N)break;out.push([r,c])}
+    return out;
+  }
+  let start=null,sel=[];
+  const paint=s=>{sel.forEach(([r,c])=>C(r,c).classList.remove('s'));sel=s;sel.forEach(([r,c])=>C(r,c).classList.add('s'))};
+  g.addEventListener('pointerdown',e=>{e.preventDefault();start=at(e);try{g.setPointerCapture(e.pointerId)}catch(_){}paint([start])});
+  g.addEventListener('pointermove',e=>{if(start)paint(line(start,at(e)))});
+  const end=()=>{
+    if(!start)return;start=null;
+    const str=sel.map(([r,c])=>P.g[r][c]).join(''),rev=[...str].reverse().join('');
+    const i=ws.findIndex((w,k)=>!found.has(k)&&(w===str||w===rev));
+    if(i>-1&&str.length>1){
+      found.add(i);const col=COL[i%COL.length];
+      sel.forEach(([r,c])=>{const x=C(r,c);x.classList.add('f');x.style.background=col});
+      chips[i].classList.add('ok');chips[i].style.background=col;chips[i].textContent=labels[i].toUpperCase();
+      el.querySelector('.cnt').textContent=found.size+' of '+n+' found';
+      if(found.size===n)setTimeout(onDone,450);
+    }
+    paint([]);
+  };
+  g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
+  el.querySelector('.hint').addEventListener('click',()=>{
+    const i=ws.findIndex((w,k)=>!found.has(k));if(i<0)return;
+    const [r,c]=P.pos[i][0],x=C(r,c);x.classList.remove('h');void x.offsetWidth;x.classList.add('h');
+  });
+}
+
+/* reveal */
+function reveal(d){
+  $('#done').className='t-'+th(d).id;
+  $('#doneMsg').textContent=d.m||'You did it!';
+  $('#doneBy').textContent=d.f?'— '+d.f:'';
+  const u=safeUrl(d.l||''),a=$('#doneLink');
+  a.hidden=!u;if(u){a.href=u;a.textContent=d.ll||'Open'}
+  $('#done').hidden=false;confetti(th(d).col);
+}
+$('#again').addEventListener('click',()=>$('#done').hidden=true);
+const goHome=e=>{e.preventDefault();$('#done').hidden=true;history.replaceState(null,'',location.pathname+location.search);route()};
+$('#own').addEventListener('click',goHome);$('#home').addEventListener('click',goHome);
+
+function confetti(COL){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cv=$('#fx'),x=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight;
+  const cs=[...COL,'#ffd23f','#ffffff'];
+  const ps=Array.from({length:170},()=>({x:W/2,y:H*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:cs[Math.random()*cs.length|0],a:Math.random()*6}));
+  let t=0;(function f(){x.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++t<150)requestAnimationFrame(f);else x.clearRect(0,0,W,H)})();
+}
+
+/* creator */
+let seed=Math.random()*1e9|0,theme=0,diff=1;
+const F=id=>$('#'+id);
+$('#themes').innerHTML=THEMES.map((t,i)=>`<button type="button" class="sw t-${t.id}" data-i="${i}" aria-pressed="false"><span class="mini"><i>N</i><i class="a">O</i><i>T</i></span>${t.n}</button>`).join('');
+$('#diff').innerHTML=DIFF.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${x.n}<small>${x.d}</small></button>`).join('');
+function setTheme(i){theme=+i;$('#themes').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===theme));$('#pv').className='t-'+THEMES[theme].id}
+function setDiff(i){diff=+i;$('#diff').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===diff))}
+$('#themes').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setTheme(b.dataset.i);changed()}});
+$('#diff').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setDiff(b.dataset.i);changed()}});
+function rawWords(){return F('words').value.split('\n').map(s=>s.trim()).filter(Boolean)}
+function data(){return{f:F('from').value.trim(),t:F('title').value.trim(),w:cleanWords(rawWords()),h:F('mystery').checked?1:0,m:F('msg').value.trim(),l:safeUrl(F('link').value.trim()),ll:F('linkLabel').value.trim(),th:theme,dl:diff,s:seed}}
+function wordNote(){
+  const raw=rawWords(),long=raw.filter(w=>norm(w).length>MAXL),ok=cleanWords(raw).length,extra=raw.filter(w=>norm(w).length>1&&norm(w).length<=MAXL).length>MAXW;
+  let t=`${ok} of ${MAXW} words`;
+  if(long.length)t+=` · <b>${long.map(esc).join(', ')}</b> ${long.length>1?'are':'is'} over ${MAXL} letters and left out`;
+  if(extra)t+=` · <b>only the first ${MAXW} are used</b>`;
+  F('wnote').innerHTML=t;
+}
+let tm;function changed(){$('#out').hidden=true;wordNote();clearTimeout(tm);tm=setTimeout(()=>{const d=data();mount($('#pv'),d,()=>reveal(d))},150)}
+function usePreset(p){F('title').value=p.t;F('words').value=p.w;F('msg').value=p.m;F('linkLabel').value=p.ll;F('link').value='';setTheme(p.th);changed()}
+$('#presets').innerHTML=PRESETS.map((p,i)=>`<button type="button" data-i="${i}">${esc(p.n)}</button>`).join('');
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)usePreset(PRESETS[b.dataset.i])});
+$('#form').addEventListener('input',changed);
+$('#shuffle').addEventListener('click',()=>{seed=Math.random()*1e9|0;changed()});
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();const d=data();
+  if(!d.w.length){F('words').focus();return}
+  const url=location.href.split('#')[0]+'#p'+enc(d);
+  F('shareUrl').value=url;
+  $('#wa').href='https://wa.me/?text='+encodeURIComponent('You got a note 🙂 '+url);
+  $('#out').hidden=false;
+});
+$('#copy').addEventListener('click',async()=>{const v=F('shareUrl').value;try{await navigator.clipboard.writeText(v);$('#copy').textContent='Copied!'}catch(_){F('shareUrl').select();$('#copy').textContent='Select & copy'}setTimeout(()=>$('#copy').textContent='Copy link',1600)});
+$('#open').addEventListener('click',()=>{location.hash=F('shareUrl').value.split('#')[1]});
+
+/* routing */
+function route(){
+  const h=location.hash;
+  if(h.startsWith('#p')){
+    try{const d=dec(h.slice(2));document.body.className='t-'+th(d).id;$('#make').hidden=true;$('#play').hidden=false;mount($('#board'),d,()=>reveal(d));scrollTo(0,0);return}catch(_){}
+  }
+  document.body.className='t-midnight';$('#play').hidden=true;$('#make').hidden=false;changed();
+}
+addEventListener('hashchange',route);
+setDiff(1);usePreset(PRESETS[2]);
+route();
+}
+</script>
+</body>
+</html>
