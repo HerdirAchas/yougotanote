@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You Got a Note</title>
-<meta name="claude:search" content="A personal word search puzzle maker. You type up to six hidden words and a secret message or link, pick a design and a difficulty, and get a link to send by WhatsApp or DM. The person who opens it drags across a small letter grid to find the words, then the message is revealed with confetti. Also called You Got a Note, a hidden-message greeting card or puzzle invitation.">
+<meta name="claude:search" content="A personal word search puzzle maker in six languages. You type up to six hidden words and a secret message or link, pick a design and a difficulty in four guided steps, and get a link to send by WhatsApp or DM. The person who opens it drags across a small letter grid to find the words, then the message is revealed with confetti. Also called You Got a Note, a hidden-message greeting card or puzzle invitation.">
 <meta name="description" content="Someone hid a message for you. Find the words to reveal it.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="You Got a Note">
@@ -29,7 +29,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh;transition:background .3s}
 h1,h2{font-family:var(--hf),Fredoka,sans-serif;line-height:1.05;margin:0}
-button,input,textarea{font:inherit;font-size:16px}
+button,input,textarea,select{font:inherit;font-size:16px}
 button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 20px;font-weight:700}
 :focus-visible{outline:3px solid var(--sel);outline-offset:2px}
 [hidden]{display:none!important}
@@ -39,11 +39,16 @@ button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 20p
 <body class="t-midnight">
 
 <style>
-.top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1240px;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;max-width:1240px;margin:auto}
 .logo{font-family:Fredoka;font-weight:700;font-size:21px;display:flex;gap:8px;align-items:center;color:inherit;text-decoration:none}
 .logo i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#ff4f6d;font-style:normal;color:#fff;font-size:18px}
+#lang{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
 #play .logo{opacity:.85;font-size:16px}#play .logo i{width:24px;height:24px;font-size:14px}
 </style>
+<header class="top" id="mkTop"><a class="logo" href="#" id="logo"><i>N</i>You Got a Note</a>
+<select id="lang" aria-label="Language">
+<option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pt">Português</option><option value="it">Italiano</option>
+</select></header>
 
 <style>
 #make{max-width:1240px;margin:auto;padding:8px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
@@ -54,11 +59,10 @@ button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 20p
 .step h3{display:flex;gap:10px;align-items:center;font:600 19px/1.2 Fredoka,sans-serif;margin:0 0 4px}
 .step h3 i{flex:none;width:28px;height:28px;border-radius:50%;background:#ff4f6d;color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px}
 .step.done h3 i{background:var(--sel);color:#10213f}
-.step h3 small{font:400 13px "DM Sans",sans-serif;color:var(--dim)}
 .help{color:var(--dim);font-size:14px;margin:0 0 12px}
 .help b{color:var(--ink);letter-spacing:.04em}
 .lab{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
-.lab span{font-weight:400;color:var(--dim)}
+.lab .o{font-weight:400;color:var(--dim)}
 input[type=text],input[type=url],textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
 input::placeholder,textarea::placeholder{color:#8291b0}
 textarea{resize:vertical;min-height:84px}
@@ -67,6 +71,7 @@ textarea{resize:vertical;min-height:84px}
 .wrow{display:grid;grid-template-columns:28px minmax(0,1fr) 44px;gap:8px;align-items:center;margin-bottom:8px}
 .wrow span{font:600 15px Fredoka;color:var(--dim);text-align:center}
 .wrow input{text-transform:uppercase;font-family:Fredoka,sans-serif;font-weight:600;letter-spacing:.06em}
+.wrow input::placeholder{text-transform:none;letter-spacing:0;font-family:"DM Sans",sans-serif;font-weight:400}
 .wrow input.bad{border-color:#ff4f6d}
 .wrow button{background:transparent;color:var(--dim);padding:0;min-height:44px;font-size:22px;font-weight:400}
 .wrow button:hover{color:var(--ink)}
@@ -74,7 +79,7 @@ textarea{resize:vertical;min-height:84px}
 .add{background:transparent;color:var(--sel);border:1px dashed var(--line);width:100%;margin-top:2px}
 .themes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 @media(max-width:480px){.themes{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.sw{background:var(--bg);color:var(--ink);border:2px solid transparent;border-radius:14px;padding:10px 6px 8px;display:grid;gap:6px;justify-items:center;font-weight:600;font-size:13px;min-height:auto}
+.sw{background:var(--bg);color:var(--ink);border:2px solid transparent;border-radius:14px;padding:10px 6px 8px;display:grid;gap:6px;justify-items:center;font-weight:600;font-size:13px;min-height:auto;text-align:center;line-height:1.2}
 .sw[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #ff4f6d}
 .mini{display:flex;gap:3px}.mini i{width:18px;height:18px;border-radius:4px;background:var(--tile);color:var(--txt);font:600 11px/18px Fredoka;font-style:normal;text-align:center}.mini i.a{background:var(--acc);color:#fff}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:5px}
@@ -88,10 +93,9 @@ textarea{resize:vertical;min-height:84px}
 .pvHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--dim);font-size:14px}
 .pvHead button{background:transparent;color:var(--sel);padding:0 8px;min-height:36px}
 #pv{background:var(--bg);color:var(--ink);border-radius:24px;padding:22px 16px;box-shadow:0 0 0 1px #ffffff22;transition:background .3s}
-.empty{position:relative}
 .empty .grid{opacity:.35;pointer-events:none}
 .empty .grid div{color:transparent}
-.empty .ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:600 20px/1.3 Fredoka,sans-serif;padding:20px;margin:0}
+.empty .ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:600 20px/1.3 Fredoka,sans-serif;padding:20px;margin:0;white-space:pre-line}
 .go{background:#ff4f6d;color:#fff;margin-top:16px;width:100%;min-height:54px;font-size:17px}
 .go:disabled{background:var(--bg2);color:var(--dim);cursor:not-allowed}
 .go:not(:disabled):hover{filter:brightness(1.08)}
@@ -103,66 +107,65 @@ textarea{resize:vertical;min-height:84px}
 .b1{background:var(--sel);color:#10213f}.b2{background:#25d366;color:#0b2b17}.b3{background:transparent;color:var(--ink);border:1px solid var(--line)!important}
 .note{font-size:13px;color:var(--dim);margin:10px 0 0}
 #again2{background:transparent;color:var(--sel);padding:0;min-height:40px;margin-top:6px}
-.ad{margin-top:24px;border:2px dashed var(--line);border-radius:14px;min-height:110px;display:grid;place-items:center;color:var(--dim);font-size:14px;text-align:center;padding:12px}
 </style>
 <main id="make">
   <form id="form" autocomplete="off">
     <div class="intro">
-      <h1>Hide a message in a word search.</h1>
-      <p>Four quick steps. Your puzzle builds itself as you type, and you can play it before you send it.</p>
+      <h1 data-t="intro_h"></h1>
+      <p data-t="intro_p"></p>
     </div>
 
     <section class="step" id="s1">
-      <h3><i>1</i>Which words should they find?</h3>
-      <p class="help">Type 1 to 6 short words, one per box. They can spell out your message, like <b>WILL · YOU · MARRY · ME</b>.</p>
+      <h3><i>1</i><span data-t="s1_h"></span></h3>
+      <p class="help" id="s1p"></p>
       <div id="wl"></div>
-      <button type="button" class="add" id="addW">+ Add another word</button>
+      <button type="button" class="add" id="addW" data-t="add"></button>
     </section>
 
     <section class="step done" id="s2">
-      <h3><i>2</i>Pick a look</h3>
+      <h3><i>2</i><span data-t="s2_h"></span></h3>
       <div class="themes" id="themes"></div>
     </section>
 
     <section class="step done" id="s3">
-      <h3><i>3</i>How hard should it be?</h3>
+      <h3><i>3</i><span data-t="s3_h"></span></h3>
       <div class="seg" id="diff"></div>
-      <label class="check"><input type="checkbox" id="mystery"> Mystery mode: don’t show the word list, only blanks for each letter</label>
+      <label class="check"><input type="checkbox" id="mystery"> <span data-t="mystery"></span></label>
     </section>
 
     <section class="step" id="s4">
-      <h3><i>4</i>What pops up at the end?</h3>
-      <p class="help">This is the surprise they see once every word is found.</p>
-      <label class="lab" for="msg">Your message</label>
-      <textarea id="msg" maxlength="400" placeholder="Write it like a little card. For example: Will you marry me?"></textarea>
+      <h3><i>4</i><span data-t="s4_h"></span></h3>
+      <p class="help" data-t="s4_p"></p>
+      <label class="lab" for="msg" data-t="msg_l"></label>
+      <textarea id="msg" maxlength="400" data-tp="msg_ph"></textarea>
       <div class="row">
-        <div><label class="lab" for="link">Add a link <span>(optional)</span></label><input type="url" id="link" placeholder="https://… your invite, playlist, photo"></div>
-        <div><label class="lab" for="linkLabel">Button text</label><input type="text" id="linkLabel" maxlength="30" placeholder="Open it"></div>
+        <div><label class="lab" for="link"><span data-t="link_l"></span> <span class="o" data-t="opt"></span></label><input type="url" id="link" data-tp="link_ph"></div>
+        <div><label class="lab" for="linkLabel" data-t="btn_l"></label><input type="text" id="linkLabel" maxlength="30" data-tp="btn_ph"></div>
       </div>
       <div class="row">
-        <div><label class="lab" for="from">Sign it <span>(optional)</span></label><input type="text" id="from" maxlength="30" placeholder="Your name"></div>
-        <div><label class="lab" for="title">Headline <span>(optional)</span></label><input type="text" id="title" maxlength="50" placeholder="You got a note"></div>
+        <div><label class="lab" for="from"><span data-t="sign_l"></span> <span class="o" data-t="opt"></span></label><input type="text" id="from" maxlength="30" data-tp="sign_ph"></div>
+        <div><label class="lab" for="title"><span data-t="head_l"></span> <span class="o" data-t="opt"></span></label><input type="text" id="title" maxlength="50" data-tp="head_def"></div>
       </div>
     </section>
   </form>
 
   <section id="pvWrap">
-    <div class="pvHead"><span>Preview: you can play it</span><button type="button" id="shuffle" hidden>Shuffle letters</button></div>
+    <div class="pvHead"><span data-t="pv"></span><button type="button" id="shuffle" data-t="shuffle" hidden></button></div>
     <div id="pv"></div>
-    <button class="go" type="submit" form="form" id="goBtn" disabled>Create my link</button>
+    <button class="go" type="submit" form="form" id="goBtn" disabled data-t="create"></button>
     <p class="miss" id="miss"></p>
     <div id="out" hidden>
-      <strong>Your note is ready 🎉</strong>
-      <input type="text" id="shareUrl" readonly aria-label="Puzzle link">
+      <strong data-t="ready"></strong>
+      <input type="text" id="shareUrl" readonly aria-label="Link">
       <div class="btns">
-        <button type="button" class="b1" id="copy">Copy link</button>
-        <a class="b2" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a>
-        <button type="button" class="b3" id="open">Open as they’ll see it</button>
+        <button type="button" class="b1" id="copy" data-t="copy"></button>
+        <a class="b2" id="wa" target="_blank" rel="noopener" data-t="wa"></a>
+        <button type="button" class="b3" id="open" data-t="open"></button>
       </div>
-      <p class="note">Tip: send it with no explanation, just “open this 🙂”.</p>
-      <button type="button" id="again2">Start a new note</button>
+      <p class="note" data-t="tip"></p>
+      <button type="button" id="again2" data-t="again"></button>
     </div>
-    <aside class="ad">Ad space · 300×250<br>(placeholder: shown to creators, never inside the puzzle)</aside>
+    <div id="adCreate"></div>
   </section>
 </main>
 
@@ -205,13 +208,13 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:11}
 </style>
 <div id="done" hidden role="dialog" aria-modal="true" aria-labelledby="doneMsg">
   <div class="card">
-    <small>You found them all</small>
+    <small id="doneTop"></small>
     <div class="m" id="doneMsg"></div>
     <p class="by" id="doneBy"></p>
     <div class="acts">
       <a id="doneLink" target="_blank" rel="noopener" hidden></a>
-      <button type="button" id="again">See the puzzle again</button>
-      <a href="#" id="own">Make your own note →</a>
+      <button type="button" id="again"></button>
+      <a href="#" id="own"></a>
     </div>
   </div>
 </div>
@@ -220,20 +223,118 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:11}
 <script>
 {
 const $=s=>document.querySelector(s);
+
+/* ---------- translations ---------- */
+const L={
+en:{intro_h:'Hide a message in a word search.',intro_p:'Four quick steps. Your puzzle builds itself as you type, and you can play it before you send it.',
+s1_h:'Which words should they find?',s1_p:'Type 1 to 6 short words, one per box. They can spell out your message, like {ex}.',ex:'WILL · YOU · MARRY · ME',add:'+ Add another word',word:'Word {n}',rm:'Remove word',
+werr_short:'Use at least 2 letters.',werr_long:'That’s {n} letters. Keep it to {max} or fewer, or split it into two words.',
+s2_h:'Pick a look',themes:['Midnight','Love','Party','Wedding','Sunset'],
+s3_h:'How hard should it be?',diff:[['Super easy','Across & down'],['Easy','Plus diagonals'],['A bit tricky','Any direction']],mystery:'Mystery mode: don’t show the word list, only blanks for each letter',
+s4_h:'What pops up at the end?',s4_p:'This is the surprise they see once every word is found.',msg_l:'Your message',msg_ph:'Write it like a little card. For example: Will you marry me?',opt:'(optional)',
+link_l:'Add a link',link_ph:'https://… your invite, playlist, photo',btn_l:'Button text',btn_ph:'Open it',sign_l:'Sign it',sign_ph:'Your name',head_l:'Headline',head_def:'You got a note',
+pv:'Preview: you can play it',shuffle:'Shuffle letters',empty_sub:'Your puzzle appears here',empty_ov:'Type your first word\nin step 1 to start',
+create:'Create my link',miss_both:'Add at least one word and your message to continue.',miss_w:'Add at least one word in step 1.',miss_m:'Write your message in step 4.',
+ready:'Your note is ready 🎉',copy:'Copy link',copied:'Copied!',selcopy:'Select & copy',wa:'Send on WhatsApp',open:'Open as they’ll see it',tip:'Tip: send it with no explanation, just “open this 🙂”.',again:'Start a new note',
+from:'From {f} · ',find1:'Find the hidden word. Drag across the letters.',findn:'Find the {n} hidden words. Drag across the letters.',cnt:'{a} of {n} found',hint:'Hint',
+nofit:'Those words don’t fit. Try shorter or fewer words.',addone:'Add at least one word to see the puzzle.',
+found_all:'You found them all',again_p:'See the puzzle again',own:'Make your own note →',did:'You did it!',openbtn:'Open',wa_text:'You got a note 🙂'},
+es:{intro_h:'Esconde un mensaje en una sopa de letras.',intro_p:'Cuatro pasos rápidos. Tu sopa de letras se crea mientras escribes y puedes jugarla antes de enviarla.',
+s1_h:'¿Qué palabras tienen que encontrar?',s1_p:'Escribe de 1 a 6 palabras cortas, una por casilla. Juntas pueden formar tu mensaje, como {ex}.',ex:'TE · QUIERO · MUCHO',add:'+ Añadir otra palabra',word:'Palabra {n}',rm:'Quitar palabra',
+werr_short:'Usa al menos 2 letras.',werr_long:'Son {n} letras. Usa {max} como máximo o divídela en dos palabras.',
+s2_h:'Elige un estilo',themes:['Medianoche','Amor','Fiesta','Boda','Atardecer'],
+s3_h:'¿Qué tan difícil?',diff:[['Muy fácil','Horizontal y vertical'],['Fácil','Con diagonales'],['Un reto','En cualquier dirección']],mystery:'Modo misterio: no mostrar la lista, solo un hueco por cada letra',
+s4_h:'¿Qué aparece al final?',s4_p:'Es la sorpresa que verán cuando encuentren todas las palabras.',msg_l:'Tu mensaje',msg_ph:'Escríbelo como una tarjeta. Por ejemplo: ¿Quieres casarte conmigo?',opt:'(opcional)',
+link_l:'Añade un enlace',link_ph:'https://… tu invitación, una playlist, una foto',btn_l:'Texto del botón',btn_ph:'Ábrelo',sign_l:'Fírmalo',sign_ph:'Tu nombre',head_l:'Título',head_def:'Tienes una nota',
+pv:'Vista previa: puedes jugarla',shuffle:'Mezclar letras',empty_sub:'Aquí aparecerá tu sopa de letras',empty_ov:'Escribe tu primera palabra\nen el paso 1',
+create:'Crear mi enlace',miss_both:'Añade al menos una palabra y tu mensaje.',miss_w:'Añade al menos una palabra en el paso 1.',miss_m:'Escribe tu mensaje en el paso 4.',
+ready:'¡Tu nota está lista! 🎉',copy:'Copiar enlace',copied:'¡Copiado!',selcopy:'Selecciona y copia',wa:'Enviar por WhatsApp',open:'Verla como ellos',tip:'Consejo: envíala sin explicar nada, solo «ábrelo 🙂».',again:'Crear una nota nueva',
+from:'De {f} · ',find1:'Encuentra la palabra escondida. Desliza sobre las letras.',findn:'Encuentra las {n} palabras escondidas. Desliza sobre las letras.',cnt:'{a} de {n} encontradas',hint:'Pista',
+nofit:'Esas palabras no caben. Prueba con palabras más cortas o con menos.',addone:'Añade al menos una palabra para ver la sopa de letras.',
+found_all:'¡Las encontraste todas!',again_p:'Ver la sopa de letras otra vez',own:'Crea tu propia nota →',did:'¡Lo lograste!',openbtn:'Abrir',wa_text:'Tienes una nota 🙂'},
+de:{intro_h:'Versteck eine Nachricht in einem Wortsuchrätsel.',intro_p:'Vier schnelle Schritte. Dein Rätsel entsteht beim Tippen, und du kannst es spielen, bevor du es verschickst.',
+s1_h:'Welche Wörter sollen gefunden werden?',s1_p:'Gib 1 bis 6 kurze Wörter ein, eines pro Feld. Zusammen können sie deine Nachricht ergeben, zum Beispiel {ex}.',ex:'ICH · LIEBE · DICH',add:'+ Weiteres Wort hinzufügen',word:'Wort {n}',rm:'Wort entfernen',
+werr_short:'Bitte mindestens 2 Buchstaben.',werr_long:'Das sind {n} Buchstaben. Höchstens {max}, oder teil es in zwei Wörter.',
+s2_h:'Wähle einen Look',themes:['Mitternacht','Liebe','Party','Hochzeit','Abendrot'],
+s3_h:'Wie schwer soll es sein?',diff:[['Ganz leicht','Quer & senkrecht'],['Leicht','Plus diagonal'],['Etwas kniffliger','Alle Richtungen']],mystery:'Geheimmodus: keine Wortliste zeigen, nur Striche für jeden Buchstaben',
+s4_h:'Was erscheint am Ende?',s4_p:'Das ist die Überraschung, die sie sehen, sobald alle Wörter gefunden sind.',msg_l:'Deine Nachricht',msg_ph:'Schreib sie wie eine kleine Karte. Zum Beispiel: Willst du mich heiraten?',opt:'(optional)',
+link_l:'Link hinzufügen',link_ph:'https://… deine Einladung, Playlist, ein Foto',btn_l:'Text auf dem Button',btn_ph:'Öffnen',sign_l:'Unterschrift',sign_ph:'Dein Name',head_l:'Überschrift',head_def:'Eine Nachricht für dich',
+pv:'Vorschau: du kannst es spielen',shuffle:'Buchstaben mischen',empty_sub:'Hier erscheint dein Rätsel',empty_ov:'Tipp dein erstes Wort\nin Schritt 1 ein',
+create:'Meinen Link erstellen',miss_both:'Füg mindestens ein Wort und deine Nachricht hinzu.',miss_w:'Füg in Schritt 1 mindestens ein Wort hinzu.',miss_m:'Schreib in Schritt 4 deine Nachricht.',
+ready:'Deine Nachricht ist fertig 🎉',copy:'Link kopieren',copied:'Kopiert!',selcopy:'Markieren & kopieren',wa:'Per WhatsApp senden',open:'So sehen sie es',tip:'Tipp: schick es ohne Erklärung, einfach „öffne das 🙂“.',again:'Neue Nachricht erstellen',
+from:'Von {f} · ',find1:'Finde das versteckte Wort. Zieh über die Buchstaben.',findn:'Finde die {n} versteckten Wörter. Zieh über die Buchstaben.',cnt:'{a} von {n} gefunden',hint:'Hinweis',
+nofit:'Diese Wörter passen nicht. Versuch kürzere oder weniger Wörter.',addone:'Füg mindestens ein Wort hinzu, um das Rätsel zu sehen.',
+found_all:'Alle gefunden!',again_p:'Rätsel nochmal ansehen',own:'Eigene Nachricht erstellen →',did:'Geschafft!',openbtn:'Öffnen',wa_text:'Eine Nachricht für dich 🙂'},
+fr:{intro_h:'Cache un message dans des mots mêlés.',intro_p:'Quatre étapes rapides. Ta grille se crée pendant que tu écris, et tu peux y jouer avant de l’envoyer.',
+s1_h:'Quels mots faut-il trouver ?',s1_p:'Écris 1 à 6 mots courts, un par case. Ensemble, ils peuvent former ton message, comme {ex}.',ex:'TU · ME · MANQUES',add:'+ Ajouter un mot',word:'Mot {n}',rm:'Retirer le mot',
+werr_short:'Au moins 2 lettres, s’il te plaît.',werr_long:'Ça fait {n} lettres. {max} au maximum, ou coupe-le en deux mots.',
+s2_h:'Choisis un style',themes:['Minuit','Amour','Fête','Mariage','Crépuscule'],
+s3_h:'Quelle difficulté ?',diff:[['Très facile','Horizontal et vertical'],['Facile','Avec diagonales'],['Un peu corsé','Dans tous les sens']],mystery:'Mode mystère : ne pas montrer la liste, seulement un tiret par lettre',
+s4_h:'Qu’est-ce qui apparaît à la fin ?',s4_p:'C’est la surprise qu’on découvre une fois tous les mots trouvés.',msg_l:'Ton message',msg_ph:'Écris-le comme une petite carte. Par exemple : Veux-tu m’épouser ?',opt:'(facultatif)',
+link_l:'Ajoute un lien',link_ph:'https://… ton invitation, une playlist, une photo',btn_l:'Texte du bouton',btn_ph:'Ouvrir',sign_l:'Signe-le',sign_ph:'Ton prénom',head_l:'Titre',head_def:'Un message pour toi',
+pv:'Aperçu : tu peux y jouer',shuffle:'Mélanger les lettres',empty_sub:'Ta grille apparaîtra ici',empty_ov:'Écris ton premier mot\nà l’étape 1',
+create:'Créer mon lien',miss_both:'Ajoute au moins un mot et ton message.',miss_w:'Ajoute au moins un mot à l’étape 1.',miss_m:'Écris ton message à l’étape 4.',
+ready:'Ton message est prêt 🎉',copy:'Copier le lien',copied:'Copié !',selcopy:'Sélectionne et copie',wa:'Envoyer sur WhatsApp',open:'Voir comme eux',tip:'Astuce : envoie-le sans rien expliquer, juste « ouvre ça 🙂 ».',again:'Créer un nouveau message',
+from:'De {f} · ',find1:'Trouve le mot caché. Glisse sur les lettres.',findn:'Trouve les {n} mots cachés. Glisse sur les lettres.',cnt:'{a} sur {n} trouvés',hint:'Indice',
+nofit:'Ces mots ne rentrent pas. Essaie des mots plus courts ou moins nombreux.',addone:'Ajoute au moins un mot pour voir la grille.',
+found_all:'Tu les as tous trouvés !',again_p:'Revoir la grille',own:'Crée ton propre message →',did:'Bravo !',openbtn:'Ouvrir',wa_text:'Un message pour toi 🙂'},
+pt:{intro_h:'Esconda uma mensagem num caça-palavras.',intro_p:'Quatro passos rápidos. Seu caça-palavras se monta enquanto você digita, e dá para jogar antes de enviar.',
+s1_h:'Quais palavras a pessoa deve encontrar?',s1_p:'Digite de 1 a 6 palavras curtas, uma por campo. Juntas, elas podem formar sua mensagem, como {ex}.',ex:'EU · TE · AMO',add:'+ Adicionar outra palavra',word:'Palavra {n}',rm:'Remover palavra',
+werr_short:'Use pelo menos 2 letras.',werr_long:'São {n} letras. Use no máximo {max} ou divida em duas palavras.',
+s2_h:'Escolha um visual',themes:['Meia-noite','Amor','Festa','Casamento','Pôr do sol'],
+s3_h:'Qual a dificuldade?',diff:[['Bem fácil','Horizontal e vertical'],['Fácil','Com diagonais'],['Um desafio','Em qualquer direção']],mystery:'Modo mistério: não mostrar a lista, só um espaço para cada letra',
+s4_h:'O que aparece no final?',s4_p:'É a surpresa que a pessoa vê quando encontra todas as palavras.',msg_l:'Sua mensagem',msg_ph:'Escreva como um cartãozinho. Por exemplo: Quer casar comigo?',opt:'(opcional)',
+link_l:'Adicione um link',link_ph:'https://… seu convite, uma playlist, uma foto',btn_l:'Texto do botão',btn_ph:'Abrir',sign_l:'Assine',sign_ph:'Seu nome',head_l:'Título',head_def:'Você recebeu um recado',
+pv:'Prévia: dá para jogar',shuffle:'Embaralhar letras',empty_sub:'Seu caça-palavras aparece aqui',empty_ov:'Digite sua primeira palavra\nno passo 1',
+create:'Criar meu link',miss_both:'Adicione pelo menos uma palavra e sua mensagem.',miss_w:'Adicione pelo menos uma palavra no passo 1.',miss_m:'Escreva sua mensagem no passo 4.',
+ready:'Seu recado está pronto 🎉',copy:'Copiar link',copied:'Copiado!',selcopy:'Selecione e copie',wa:'Enviar pelo WhatsApp',open:'Ver como a pessoa vai ver',tip:'Dica: mande sem explicar nada, só “abre isso 🙂”.',again:'Criar um novo recado',
+from:'De {f} · ',find1:'Encontre a palavra escondida. Deslize sobre as letras.',findn:'Encontre as {n} palavras escondidas. Deslize sobre as letras.',cnt:'{a} de {n} encontradas',hint:'Dica',
+nofit:'Essas palavras não cabem. Tente palavras mais curtas ou menos palavras.',addone:'Adicione pelo menos uma palavra para ver o caça-palavras.',
+found_all:'Você encontrou todas!',again_p:'Ver o caça-palavras de novo',own:'Crie seu próprio recado →',did:'Conseguiu!',openbtn:'Abrir',wa_text:'Você recebeu um recado 🙂'},
+it:{intro_h:'Nascondi un messaggio in un crucipuzzle.',intro_p:'Quattro passaggi veloci. Il tuo crucipuzzle si crea mentre scrivi, e puoi giocarci prima di inviarlo.',
+s1_h:'Quali parole devono trovare?',s1_p:'Scrivi da 1 a 6 parole brevi, una per casella. Insieme possono formare il tuo messaggio, come {ex}.',ex:'TI · AMO · TANTO',add:'+ Aggiungi un’altra parola',word:'Parola {n}',rm:'Rimuovi parola',
+werr_short:'Usa almeno 2 lettere.',werr_long:'Sono {n} lettere. Massimo {max}, oppure dividila in due parole.',
+s2_h:'Scegli uno stile',themes:['Mezzanotte','Amore','Festa','Matrimonio','Tramonto'],
+s3_h:'Quanto deve essere difficile?',diff:[['Facilissimo','Orizzontale e verticale'],['Facile','Con diagonali'],['Una sfida','In tutte le direzioni']],mystery:'Modalità mistero: non mostrare l’elenco, solo un trattino per ogni lettera',
+s4_h:'Cosa appare alla fine?',s4_p:'È la sorpresa che vedranno dopo aver trovato tutte le parole.',msg_l:'Il tuo messaggio',msg_ph:'Scrivilo come un bigliettino. Per esempio: Vuoi sposarmi?',opt:'(facoltativo)',
+link_l:'Aggiungi un link',link_ph:'https://… il tuo invito, una playlist, una foto',btn_l:'Testo del pulsante',btn_ph:'Apri',sign_l:'Firmalo',sign_ph:'Il tuo nome',head_l:'Titolo',head_def:'Hai un messaggio',
+pv:'Anteprima: puoi giocarci',shuffle:'Mescola le lettere',empty_sub:'Qui apparirà il tuo crucipuzzle',empty_ov:'Scrivi la tua prima parola\nal passaggio 1',
+create:'Crea il mio link',miss_both:'Aggiungi almeno una parola e il tuo messaggio.',miss_w:'Aggiungi almeno una parola al passaggio 1.',miss_m:'Scrivi il tuo messaggio al passaggio 4.',
+ready:'Il tuo messaggio è pronto 🎉',copy:'Copia link',copied:'Copiato!',selcopy:'Seleziona e copia',wa:'Invia su WhatsApp',open:'Guardalo come lo vedranno',tip:'Consiglio: mandalo senza spiegare niente, solo “aprilo 🙂”.',again:'Crea un nuovo messaggio',
+from:'Da {f} · ',find1:'Trova la parola nascosta. Trascina sulle lettere.',findn:'Trova le {n} parole nascoste. Trascina sulle lettere.',cnt:'{a} di {n} trovate',hint:'Aiuto',
+nofit:'Queste parole non ci stanno. Prova con parole più corte o meno parole.',addone:'Aggiungi almeno una parola per vedere il crucipuzzle.',
+found_all:'Le hai trovate tutte!',again_p:'Rivedi il crucipuzzle',own:'Crea il tuo messaggio →',did:'Ce l’hai fatta!',openbtn:'Apri',wa_text:'Hai un messaggio 🙂'}
+};
+let lang='en';
+const T=(k,v={},lg=lang)=>{let s=(L[lg]||L.en)[k];if(s==null)s=L.en[k];return typeof s==='string'?s.replace(/\{(\w+)\}/g,(_,x)=>v[x]??''):s};
+function detectLang(){
+  try{const q=new URLSearchParams(location.search).get('lang');if(q&&L[q])return q}catch(_){}
+  try{const s=localStorage.getItem('ygan-lang');if(s&&L[s])return s}catch(_){}
+  for(const l of (navigator.languages||[navigator.language||'en'])){const c=String(l).slice(0,2).toLowerCase();if(L[c])return c}
+  return 'en';
+}
+function applyLang(){
+  document.documentElement.lang=lang;$('#lang').value=lang;
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=T(el.dataset.t));
+  document.querySelectorAll('[data-tp]').forEach(el=>el.placeholder=T(el.dataset.tp));
+  $('#s1p').innerHTML=esc(T('s1_p',{ex:'\u0000'})).replace('\u0000','<b>'+esc(T('ex'))+'</b>');
+  drawPickers();renumber();changed();
+}
+
+/* ---------- game ---------- */
 const THEMES=[
- {id:'midnight',n:'Midnight',col:['#ff4f6d','#f59e0b','#3aa0e8','#9b6bff','#ff7a3d','#e04fb0']},
- {id:'love',n:'Love',col:['#e0245e','#ff8c42','#8e44ad','#d81b60','#f06292','#c2185b']},
- {id:'party',n:'Party',col:['#ff3d7f','#7b5cff','#00a6ed','#ff7a00','#e0218a','#2ec4b6']},
- {id:'wedding',n:'Wedding',col:['#a8834a','#8a9fb3','#c97b84','#9b7bb0','#c99a5b','#6b7f99']},
- {id:'sunset',n:'Sunset',col:['#4b1f7a','#e5383b','#1d4e89','#c2185b','#7b2cbf','#0a9396']}
+ {id:'midnight',col:['#ff4f6d','#f59e0b','#3aa0e8','#9b6bff','#ff7a3d','#e04fb0']},
+ {id:'love',col:['#e0245e','#ff8c42','#8e44ad','#d81b60','#f06292','#c2185b']},
+ {id:'party',col:['#ff3d7f','#7b5cff','#00a6ed','#ff7a00','#e0218a','#2ec4b6']},
+ {id:'wedding',col:['#a8834a','#8a9fb3','#c97b84','#9b7bb0','#c99a5b','#6b7f99']},
+ {id:'sunset',col:['#4b1f7a','#e5383b','#1d4e89','#c2185b','#7b2cbf','#0a9396']}
 ];
 const DIFF=[
- {n:'Super easy',d:'Across & down',dirs:[[0,1],[1,0]],k:1.4,pad:0,min:5},
- {n:'Easy',d:'Plus diagonals',dirs:[[0,1],[1,0],[1,1]],k:1.9,pad:1,min:6},
- {n:'A bit tricky',d:'Any direction',dirs:[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]],k:2.5,pad:2,min:8}
+ {dirs:[[0,1],[1,0]],k:1.4,pad:0,min:5},
+ {dirs:[[0,1],[1,0],[1,1]],k:1.9,pad:1,min:6},
+ {dirs:[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]],k:2.5,pad:2,min:8}
 ];
-const FILL='ABCDEFGHIKLMNOPRSTUWY';
-
+const BASE='ABCDEFGHIKLMNOPRSTUWY';
 const MAXW=6,MAXL=10;
 const norm=w=>w.toUpperCase().replace(/[^\p{L}]/gu,'');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -242,8 +343,11 @@ const th=d=>THEMES[d.th]||THEMES[0];
 function rng(s){return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
 function build(ws,seed,dl){
-  const R=rng(seed),L=DIFF[dl]||DIFF[1],D=L.dirs;
-  let N=Math.min(12,Math.max(L.min,Math.max(...ws.map(w=>w.length))+L.pad,Math.ceil(Math.sqrt(ws.join('').length*L.k))));
+  const R=rng(seed),Lv=DIFF[dl]||DIFF[1],D=Lv.dirs;
+  /* filler uses the puzzle's own letters too, so accented letters (Ä, Ñ, É…) don't stand out */
+  const extra=[...new Set(ws.join(''))].filter(c=>!BASE.includes(c)).join('');
+  const FILL=BASE+extra;
+  let N=Math.min(12,Math.max(Lv.min,Math.max(...ws.map(w=>w.length))+Lv.pad,Math.ceil(Math.sqrt(ws.join('').length*Lv.k))));
   for(let a=0;a<80;a++){
     if(a&&a%12===0&&N<12)N++;
     const g=Array.from({length:N},()=>Array(N).fill('')),pos=[];let ok=true;
@@ -267,16 +371,17 @@ function dec(s){s=s.replace(/-0/g,'+').replace(/-1/g,'/');const bin=atob(s);retu
 const cleanWords=w=>(w||[]).filter(x=>{const n=norm(x).length;return n>1&&n<=MAXL}).slice(0,MAXW);
 
 function mount(el,d,onDone){
+  const lg=L[d.lg]?d.lg:lang,t=(k,v)=>T(k,v,lg);
   const labels=cleanWords(d.w),ws=labels.map(norm),COL=th(d).col;
-  if(!ws.length){el.innerHTML='<p class="sub" style="text-align:center">Add at least one word to see the puzzle.</p>';return}
+  if(!ws.length){el.innerHTML=`<p class="sub" style="text-align:center">${esc(t('addone'))}</p>`;return}
   const P=build(ws,d.s,d.dl??1);
-  if(!P){el.innerHTML='<p class="sub" style="text-align:center">Those words don’t fit. Try shorter or fewer words.</p>';return}
+  if(!P){el.innerHTML=`<p class="sub" style="text-align:center">${esc(t('nofit'))}</p>`;return}
   const found=new Set(),N=P.N,n=ws.length;
-  el.innerHTML=`<div class="pz"><h2>${esc(d.t||'You got a note')}</h2>
-  <p class="sub">${d.f?'From '+esc(d.f)+' · ':''}Find the ${n===1?'hidden word':n+' hidden words'}. Drag across the letters.</p>
+  el.innerHTML=`<div class="pz"><h2>${esc(d.t||t('head_def'))}</h2>
+  <p class="sub">${d.f?esc(t('from',{f:d.f})):''}${esc(n===1?t('find1'):t('findn',{n}))}</p>
   <div class="grid" style="--n:${N}">${P.g.flat().map(l=>`<div>${l}</div>`).join('')}</div>
   <ul class="chips">${labels.map((w,i)=>`<li>${d.h?ws[i].split('').map(()=>'<b></b>').join(''):esc(w.toUpperCase())}</li>`).join('')}</ul>
-  <div class="pzFoot"><span class="cnt">0 of ${n} found</span><button type="button" class="hint">Hint</button></div></div>`;
+  <div class="pzFoot"><span class="cnt">${esc(t('cnt',{a:0,n}))}</span><button type="button" class="hint">${esc(t('hint'))}</button></div></div>`;
   const g=el.querySelector('.grid'),cells=[...g.children],chips=el.querySelectorAll('.chips li');
   const C=(r,c)=>cells[r*N+c],cl=v=>Math.max(0,Math.min(N-1,v));
   const at=e=>{const b=g.getBoundingClientRect(),p=8;return[cl(Math.floor((e.clientY-b.top-p)/(b.height-2*p)*N)),cl(Math.floor((e.clientX-b.left-p)/(b.width-2*p)*N))]};
@@ -298,7 +403,7 @@ function mount(el,d,onDone){
       found.add(i);const col=COL[i%COL.length];
       sel.forEach(([r,c])=>{const x=C(r,c);x.classList.add('f');x.style.background=col});
       chips[i].classList.add('ok');chips[i].style.background=col;chips[i].textContent=labels[i].toUpperCase();
-      el.querySelector('.cnt').textContent=found.size+' of '+n+' found';
+      el.querySelector('.cnt').textContent=t('cnt',{a:found.size,n});
       if(found.size===n)setTimeout(onDone,450);
     }
     paint([]);
@@ -310,18 +415,19 @@ function mount(el,d,onDone){
   });
 }
 
-/* reveal */
+/* ---------- reveal ---------- */
 function reveal(d){
+  const lg=L[d.lg]?d.lg:lang,t=k=>T(k,{},lg);
   $('#done').className='t-'+th(d).id;
-  $('#doneMsg').textContent=d.m||'You did it!';
+  $('#doneTop').textContent=t('found_all');
+  $('#doneMsg').textContent=d.m||t('did');
   $('#doneBy').textContent=d.f?'— '+d.f:'';
+  $('#again').textContent=t('again_p');$('#own').textContent=t('own');
   const u=safeUrl(d.l||''),a=$('#doneLink');
-  a.hidden=!u;if(u){a.href=u;a.textContent=d.ll||'Open'}
+  a.hidden=!u;if(u){a.href=u;a.textContent=d.ll||t('openbtn')}
   $('#done').hidden=false;confetti(th(d).col);
 }
 $('#again').addEventListener('click',()=>$('#done').hidden=true);
-const goHome=e=>{e.preventDefault();$('#done').hidden=true;history.replaceState(null,'',location.pathname+location.search);resetForm();route();scrollTo(0,0)};
-$('#own').addEventListener('click',goHome);$('#home').addEventListener('click',goHome);
 
 function confetti(COL){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -331,52 +437,54 @@ function confetti(COL){
   let t=0;(function f(){x.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++t<150)requestAnimationFrame(f);else x.clearRect(0,0,W,H)})();
 }
 
-/* creator */
+/* ---------- creator ---------- */
 let seed=Math.random()*1e9|0,theme=0,diff=1;
 const F=id=>$('#'+id);
-$('#themes').innerHTML=THEMES.map((t,i)=>`<button type="button" class="sw t-${t.id}" data-i="${i}" aria-pressed="false"><span class="mini"><i>N</i><i class="a">O</i><i>T</i></span>${t.n}</button>`).join('');
-$('#diff').innerHTML=DIFF.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${x.n}<small>${x.d}</small></button>`).join('');
+function drawPickers(){
+  $('#themes').innerHTML=THEMES.map((x,i)=>`<button type="button" class="sw t-${x.id}" data-i="${i}" aria-pressed="${i===theme}"><span class="mini"><i>N</i><i class="a">O</i><i>T</i></span>${esc(T('themes')[i])}</button>`).join('');
+  $('#diff').innerHTML=T('diff').map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===diff}">${esc(x[0])}<small>${esc(x[1])}</small></button>`).join('');
+}
 function setTheme(i){theme=+i;$('#themes').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===theme));$('#pv').className='t-'+THEMES[theme].id}
 function setDiff(i){diff=+i;$('#diff').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===diff))}
 $('#themes').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setTheme(b.dataset.i);changed()}});
 $('#diff').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setDiff(b.dataset.i);changed()}});
 
-const ORD=['First','Second','Third','Fourth','Fifth','Sixth'];
 function addRow(v='',focus=false){
-  const n=$('#wl').children.length;if(n>=MAXW)return;
+  if($('#wl').children.length>=MAXW)return;
   const r=document.createElement('div');r.className='wrow';
-  r.innerHTML=`<span>${n+1}</span><input type="text" maxlength="14" placeholder="${ORD[n]} word" aria-label="${ORD[n]} word"><button type="button" aria-label="Remove word">×</button>`;
+  r.innerHTML=`<span></span><input type="text" maxlength="14"><button type="button">×</button>`;
   r.querySelector('input').value=v;$('#wl').append(r);renumber();if(focus)r.querySelector('input').focus();
 }
 function renumber(){
-  const rows=[...$('#wl').children];
-  rows.forEach((r,i)=>{r.querySelector('span').textContent=i+1;const inp=r.querySelector('input');inp.placeholder=ORD[i]+' word';r.querySelector('button').style.visibility=rows.length>1?'visible':'hidden'});
+  const rows=[...$('#wl').querySelectorAll('.wrow')];
+  rows.forEach((r,i)=>{r.querySelector('span').textContent=i+1;const inp=r.querySelector('input');inp.placeholder=T('word',{n:i+1});inp.setAttribute('aria-label',T('word',{n:i+1}));const b=r.querySelector('button');b.setAttribute('aria-label',T('rm'));b.style.visibility=rows.length>1?'visible':'hidden'});
   $('#addW').hidden=rows.length>=MAXW;
 }
 $('#addW').addEventListener('click',()=>{addRow('',true);changed()});
 $('#wl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.parentElement.remove();renumber();changed()});
-$('#wl').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const rows=[...$('#wl').children],i=rows.indexOf(e.target.parentElement);if(rows[i+1])rows[i+1].querySelector('input').focus();else if(rows.length<MAXW){addRow('',true);changed()}}});
+$('#wl').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const rows=[...$('#wl').querySelectorAll('.wrow')],i=rows.indexOf(e.target.parentElement);if(rows[i+1])rows[i+1].querySelector('input').focus();else if(rows.length<MAXW){addRow('',true);changed()}}});
 function rawWords(){return[...$('#wl').querySelectorAll('input')].map(i=>i.value.trim()).filter(Boolean)}
 function checkRows(){
   $('#wl').querySelectorAll('.werr').forEach(x=>x.remove());
   $('#wl').querySelectorAll('.wrow').forEach(r=>{
     const inp=r.querySelector('input'),n=norm(inp.value).length;let m='';
-    if(inp.value.trim()&&n<2)m='Use at least 2 letters.';
-    else if(n>MAXL)m=`That’s ${n} letters. Keep it to ${MAXL} or fewer, or split it into two words.`;
+    if(inp.value.trim()&&n<2)m=T('werr_short');
+    else if(n>MAXL)m=T('werr_long',{n,max:MAXL});
     inp.classList.toggle('bad',!!m);
     if(m){const p=document.createElement('p');p.className='werr';p.textContent=m;r.after(p)}
   });
 }
-function data(){return{f:F('from').value.trim(),t:F('title').value.trim(),w:cleanWords(rawWords()),h:F('mystery').checked?1:0,m:F('msg').value.trim(),l:safeUrl(F('link').value.trim()),ll:F('linkLabel').value.trim(),th:theme,dl:diff,s:seed}}
+function data(){return{f:F('from').value.trim(),t:F('title').value.trim(),w:cleanWords(rawWords()),h:F('mystery').checked?1:0,m:F('msg').value.trim(),l:safeUrl(F('link').value.trim()),ll:F('linkLabel').value.trim(),th:theme,dl:diff,lg:lang,s:seed}}
 function emptyPreview(){
-  const N=6;$('#pv').innerHTML=`<div class="pz empty"><h2>${esc(F('title').value.trim()||'You got a note')}</h2><p class="sub">Your puzzle appears here</p><div style="position:relative"><div class="grid" style="--n:${N}">${'<div>A</div>'.repeat(N*N)}</div><p class="ov">Type your first word<br>in step 1 to start</p></div></div>`;
+  const N=6;
+  $('#pv').innerHTML=`<div class="pz empty"><h2>${esc(F('title').value.trim()||T('head_def'))}</h2><p class="sub">${esc(T('empty_sub'))}</p><div style="position:relative"><div class="grid" style="--n:${N}">${'<div>A</div>'.repeat(N*N)}</div><p class="ov">${esc(T('empty_ov'))}</p></div></div>`;
 }
 let tm;function changed(){
   $('#out').hidden=true;checkRows();
   const d=data(),okW=d.w.length>0,okM=!!d.m;
   $('#s1').classList.toggle('done',okW);$('#s4').classList.toggle('done',okM);
   $('#goBtn').disabled=!(okW&&okM);
-  $('#miss').textContent=okW&&okM?'':!okW&&!okM?'Add at least one word and your message to continue.':!okW?'Add at least one word in step 1.':'Write your message in step 4.';
+  $('#miss').textContent=okW&&okM?'':!okW&&!okM?T('miss_both'):!okW?T('miss_w'):T('miss_m');
   $('#shuffle').hidden=!okW;
   clearTimeout(tm);tm=setTimeout(()=>{if(!okW)emptyPreview();else mount($('#pv'),d,()=>reveal(d))},120);
 }
@@ -385,6 +493,7 @@ function resetForm(){
   seed=Math.random()*1e9|0;setTheme(0);setDiff(1);changed();
 }
 $('#form').addEventListener('input',changed);
+$('#lang').addEventListener('change',e=>{lang=e.target.value;try{localStorage.setItem('ygan-lang',lang)}catch(_){}applyLang()});
 $('#shuffle').addEventListener('click',()=>{seed=Math.random()*1e9|0;changed()});
 $('#again2').addEventListener('click',()=>{resetForm();scrollTo({top:0,behavior:'smooth'});$('#wl input').focus()});
 $('#form').addEventListener('submit',e=>{
@@ -392,22 +501,32 @@ $('#form').addEventListener('submit',e=>{
   if(!d.w.length||!d.m)return;
   const url=location.href.split('#')[0]+'#p'+enc(d);
   F('shareUrl').value=url;
-  $('#wa').href='https://wa.me/?text='+encodeURIComponent('You got a note 🙂 '+url);
+  $('#wa').href='https://wa.me/?text='+encodeURIComponent(T('wa_text')+' '+url);
   $('#out').hidden=false;$('#out').scrollIntoView({behavior:'smooth',block:'nearest'});
 });
-$('#copy').addEventListener('click',async()=>{const v=F('shareUrl').value;try{await navigator.clipboard.writeText(v);$('#copy').textContent='Copied!'}catch(_){F('shareUrl').select();$('#copy').textContent='Select & copy'}setTimeout(()=>$('#copy').textContent='Copy link',1600)});
+$('#copy').addEventListener('click',async()=>{const v=F('shareUrl').value;try{await navigator.clipboard.writeText(v);$('#copy').textContent=T('copied')}catch(_){F('shareUrl').select();$('#copy').textContent=T('selcopy')}setTimeout(()=>$('#copy').textContent=T('copy'),1600)});
 $('#open').addEventListener('click',()=>{location.hash=F('shareUrl').value.split('#')[1]});
 
-/* routing */
+/* ---------- routing ---------- */
+const goHome=e=>{e.preventDefault();$('#done').hidden=true;history.replaceState(null,'',location.pathname+location.search);resetForm();route();scrollTo(0,0)};
+$('#own').addEventListener('click',goHome);$('#home').addEventListener('click',goHome);$('#logo').addEventListener('click',goHome);
 function route(){
   const h=location.hash;
   if(h.startsWith('#p')){
-    try{const d=dec(h.slice(2));document.body.className='t-'+th(d).id;$('#make').hidden=true;$('#play').hidden=false;mount($('#board'),d,()=>reveal(d));scrollTo(0,0);return}catch(_){}
+    try{
+      const d=dec(h.slice(2));
+      document.body.className='t-'+th(d).id;document.documentElement.lang=L[d.lg]?d.lg:lang;
+      $('#mkTop').hidden=true;$('#make').hidden=true;$('#play').hidden=false;
+      mount($('#board'),d,()=>reveal(d));scrollTo(0,0);return;
+    }catch(_){}
   }
-  document.body.className='t-midnight';$('#play').hidden=true;$('#make').hidden=false;
+  document.body.className='t-midnight';document.documentElement.lang=lang;
+  $('#mkTop').hidden=false;$('#play').hidden=true;$('#make').hidden=false;
 }
 addEventListener('hashchange',route);
-resetForm();
+lang=detectLang();
+for(let i=0;i<3;i++)addRow();
+applyLang();
 route();
 }
 </script>
