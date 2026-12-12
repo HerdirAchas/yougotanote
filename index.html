@@ -63,6 +63,7 @@ button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 20p
 .help b{color:var(--ink);letter-spacing:.04em}
 .lab{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 .lab .o{font-weight:400;color:var(--dim)}
+.hint2{font-size:13px;color:var(--dim);margin:-2px 0 6px}
 input[type=text],input[type=url],textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
 input::placeholder,textarea::placeholder{color:#8291b0}
 textarea{resize:vertical;min-height:84px}
@@ -106,6 +107,22 @@ textarea{resize:vertical;min-height:84px}
 .btns a,.btns button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none}
 .b1{background:var(--sel);color:#10213f}.b2{background:#25d366;color:#0b2b17}.b3{background:transparent;color:var(--ink);border:1px solid var(--line)!important}
 .note{font-size:13px;color:var(--dim);margin:10px 0 0}
+
+.gifBox{margin-top:6px}
+#gifSel{display:flex;gap:12px;align-items:center;margin:4px 0 8px}#gifSel img{height:90px;max-width:60%;border-radius:10px;object-fit:cover}
+#gifSel button{background:transparent;color:var(--sel);border:1px solid var(--line)}
+.gsearch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:10px 0}
+.gsearch button{background:var(--sel);color:#10213f}
+.gideas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.gideas button{background:var(--bg);color:var(--ink);border:1px solid var(--line);min-height:36px;padding:0 12px;font-weight:500;font-size:14px}
+.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ggrid button{padding:0;border-radius:10px;overflow:hidden;background:var(--bg);aspect-ratio:4/3;border:3px solid transparent;min-height:0}
+.ggrid button[aria-pressed=true]{border-color:var(--sel)}
+.ggrid img{width:100%;height:100%;object-fit:cover;display:block}
+.gmsg{font-size:14px;color:var(--dim);margin:8px 0 0}.gmsg:empty{display:none}
+.gattr{font-size:11px;color:var(--dim);text-align:right;margin:6px 0 0;letter-spacing:.04em}
+.more{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.more summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--sel);padding:8px 0}
 #again2{background:transparent;color:var(--sel);padding:0;min-height:40px;margin-top:6px}
 </style>
 <main id="make">
@@ -138,14 +155,31 @@ textarea{resize:vertical;min-height:84px}
       <p class="help" data-t="s4_p"></p>
       <label class="lab" for="msg" data-t="msg_l"></label>
       <textarea id="msg" maxlength="400" data-tp="msg_ph"></textarea>
-      <div class="row">
-        <div><label class="lab" for="link"><span data-t="link_l"></span> <span class="o" data-t="opt"></span></label><input type="url" id="link" data-tp="link_ph"></div>
-        <div><label class="lab" for="linkLabel" data-t="btn_l"></label><input type="text" id="linkLabel" maxlength="30" data-tp="btn_ph"></div>
+      <div class="gifBox">
+        <span class="lab"><span data-t="gif_l"></span> <span class="o" data-t="opt"></span></span>
+        <p class="hint2" data-t="gif_h"></p>
+        <div id="gifSel" hidden><img id="gifSelImg" alt="GIF"><button type="button" id="gifRm" data-t="gif_rm"></button></div>
+        <button type="button" class="add" id="gifGo" data-t="gif_go"></button>
+        <div id="gifPick" hidden>
+          <div class="gsearch"><input type="text" id="gifQ" data-tp="gif_ph" aria-label="GIF"><button type="button" id="gifS" data-t="gif_s"></button></div>
+          <div id="gifIdeas" class="gideas"></div>
+          <div id="gifGrid" class="ggrid"></div>
+          <p class="gmsg" id="gifMsg"></p>
+          <p class="gattr">Powered by GIPHY</p>
+        </div>
       </div>
-      <div class="row">
-        <div><label class="lab" for="from"><span data-t="sign_l"></span> <span class="o" data-t="opt"></span></label><input type="text" id="from" maxlength="30" data-tp="sign_ph"></div>
-        <div><label class="lab" for="title"><span data-t="head_l"></span> <span class="o" data-t="opt"></span></label><input type="text" id="title" maxlength="50" data-tp="head_def"></div>
-      </div>
+      <details class="more" id="more"><summary data-t="more"></summary>
+      <label class="lab" for="link"><span data-t="link_l"></span> <span class="o" data-t="opt"></span></label>
+      <p class="hint2" data-t="link_h"></p>
+      <input type="url" id="link" data-tp="link_ph">
+      <div id="btnRow" hidden><label class="lab" for="linkLabel" data-t="btn_l"></label><input type="text" id="linkLabel" maxlength="30" data-tp="btn_ph"></div>
+      <label class="lab" for="from"><span data-t="sign_l"></span> <span class="o" data-t="opt"></span></label>
+      <p class="hint2" data-t="sign_h"></p>
+      <input type="text" id="from" maxlength="30" data-tp="sign_ph">
+      <label class="lab" for="title"><span data-t="head_l"></span> <span class="o" data-t="opt"></span></label>
+      <p class="hint2" data-t="head_h"></p>
+      <input type="text" id="title" maxlength="50" data-tp="head_def">
+      </details>
     </section>
   </form>
 
@@ -198,6 +232,8 @@ textarea{resize:vertical;min-height:84px}
 .t-love #done small,.t-party #done small,.t-sunset #done small{color:var(--txt)}
 #done .m{font-family:var(--hf),Fredoka,sans-serif;font-weight:600;font-size:clamp(24px,6vw,32px);line-height:1.2;white-space:pre-wrap;overflow-wrap:anywhere}
 #done .by{margin:12px 0 0;opacity:.7}
+#doneGif{display:block;max-width:100%;max-height:230px;margin:0 auto 6px;border-radius:14px}
+.gvia{font-size:11px;opacity:.6;margin:0 0 12px}
 #done .acts{display:flex;flex-direction:column;gap:10px;margin-top:22px}
 #done .acts a,#done .acts button{display:flex;justify-content:center;align-items:center;min-height:50px;border-radius:999px;font-weight:700;text-decoration:none}
 #doneLink{background:var(--acc);color:#fff}
@@ -209,6 +245,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:11}
 <div id="done" hidden role="dialog" aria-modal="true" aria-labelledby="doneMsg">
   <div class="card">
     <small id="doneTop"></small>
+    <img id="doneGif" alt="GIF" hidden><p class="gvia" id="gvia" hidden>via GIPHY</p>
     <div class="m" id="doneMsg"></div>
     <p class="by" id="doneBy"></p>
     <div class="acts">
@@ -232,8 +269,8 @@ werr_short:'Use at least 2 letters.',werr_long:'That’s {n} letters. Keep it to
 s2_h:'Pick a look',themes:['Midnight','Love','Party','Wedding','Sunset'],
 s3_h:'How hard should it be?',diff:[['Super easy','Across & down'],['Easy','Plus diagonals'],['A bit tricky','Any direction']],mystery:'Mystery mode: don’t show the word list, only blanks for each letter',
 s4_h:'What pops up at the end?',s4_p:'This is the surprise they see once every word is found.',msg_l:'Your message',msg_ph:'Write it like a little card. For example: Will you marry me?',opt:'(optional)',
-link_l:'Add a link',link_ph:'https://… your invite, playlist, photo',btn_l:'Button text',btn_ph:'Open it',sign_l:'Sign it',sign_ph:'Your name',head_l:'Headline',head_def:'You got a note',
-pv:'Preview: you can play it',shuffle:'Shuffle letters',empty_sub:'Your puzzle appears here',empty_ov:'Type your first word\nin step 1 to start',
+link_l:'Add a link',link_ph:'https://… your invite, playlist, photo',btn_l:'Text on the button',btn_ph:'Open it',sign_l:'Your name',sign_ph:'Your name',head_l:'Title above the puzzle',head_def:'You got a note',
+link_h:'Adds a button under your message, for example to your invitation, a playlist or a photo.',sign_h:'Shown as “From …” above the puzzle and under your message.',head_h:'If you leave it empty, it says “{d}”.',gif_l:'Add a GIF',gif_h:'Pick a GIF that pops up together with your message.',gif_go:'✨ Suggest GIFs for my note',gif_ph:'Search GIFs',gif_s:'Search',gif_rm:'Remove GIF',gif_busy:'GIFs are taking a short break. Try again in a little while.',gif_err:'Couldn’t load GIFs right now.',gif_none:'No GIFs found. Try another word.',more:'More options: link, your name, title',pv:'Preview: you can play it',shuffle:'Shuffle letters',empty_sub:'Your puzzle appears here',empty_ov:'Type your first word\nin step 1 to start',
 create:'Create my link',miss_both:'Add at least one word and your message to continue.',miss_w:'Add at least one word in step 1.',miss_m:'Write your message in step 4.',
 ready:'Your note is ready 🎉',copy:'Copy link',copied:'Copied!',selcopy:'Select & copy',wa:'Send on WhatsApp',open:'Open as they’ll see it',tip:'Tip: send it with no explanation, just “open this 🙂”.',again:'Start a new note',
 from:'From {f} · ',find1:'Find the hidden word. Drag across the letters.',findn:'Find the {n} hidden words. Drag across the letters.',cnt:'{a} of {n} found',hint:'Hint',
@@ -245,8 +282,8 @@ werr_short:'Usa al menos 2 letras.',werr_long:'Son {n} letras. Usa {max} como m�
 s2_h:'Elige un estilo',themes:['Medianoche','Amor','Fiesta','Boda','Atardecer'],
 s3_h:'¿Qué tan difícil?',diff:[['Muy fácil','Horizontal y vertical'],['Fácil','Con diagonales'],['Un reto','En cualquier dirección']],mystery:'Modo misterio: no mostrar la lista, solo un hueco por cada letra',
 s4_h:'¿Qué aparece al final?',s4_p:'Es la sorpresa que verán cuando encuentren todas las palabras.',msg_l:'Tu mensaje',msg_ph:'Escríbelo como una tarjeta. Por ejemplo: ¿Quieres casarte conmigo?',opt:'(opcional)',
-link_l:'Añade un enlace',link_ph:'https://… tu invitación, una playlist, una foto',btn_l:'Texto del botón',btn_ph:'Ábrelo',sign_l:'Fírmalo',sign_ph:'Tu nombre',head_l:'Título',head_def:'Tienes una nota',
-pv:'Vista previa: puedes jugarla',shuffle:'Mezclar letras',empty_sub:'Aquí aparecerá tu sopa de letras',empty_ov:'Escribe tu primera palabra\nen el paso 1',
+link_l:'Añade un enlace',link_ph:'https://… tu invitación, una playlist, una foto',btn_l:'Texto del botón',btn_ph:'Ábrelo',sign_l:'Tu nombre',sign_ph:'Tu nombre',head_l:'Título sobre la sopa de letras',head_def:'Tienes una nota',
+link_h:'Añade un botón bajo tu mensaje, por ejemplo a tu invitación, una playlist o una foto.',sign_h:'Aparece como «De …» sobre la sopa de letras y bajo tu mensaje.',head_h:'Si lo dejas vacío, dirá «{d}».',gif_l:'Añade un GIF',gif_h:'Elige un GIF que aparezca junto a tu mensaje.',gif_go:'✨ Sugerir GIFs para mi nota',gif_ph:'Buscar GIFs',gif_s:'Buscar',gif_rm:'Quitar GIF',gif_busy:'Los GIFs están tomando un descanso. Inténtalo de nuevo en un rato.',gif_err:'No se pudieron cargar los GIFs ahora.',gif_none:'No hay GIFs. Prueba con otra palabra.',more:'Más opciones: enlace, tu nombre, título',pv:'Vista previa: puedes jugarla',shuffle:'Mezclar letras',empty_sub:'Aquí aparecerá tu sopa de letras',empty_ov:'Escribe tu primera palabra\nen el paso 1',
 create:'Crear mi enlace',miss_both:'Añade al menos una palabra y tu mensaje.',miss_w:'Añade al menos una palabra en el paso 1.',miss_m:'Escribe tu mensaje en el paso 4.',
 ready:'¡Tu nota está lista! 🎉',copy:'Copiar enlace',copied:'¡Copiado!',selcopy:'Selecciona y copia',wa:'Enviar por WhatsApp',open:'Verla como ellos',tip:'Consejo: envíala sin explicar nada, solo «ábrelo 🙂».',again:'Crear una nota nueva',
 from:'De {f} · ',find1:'Encuentra la palabra escondida. Desliza sobre las letras.',findn:'Encuentra las {n} palabras escondidas. Desliza sobre las letras.',cnt:'{a} de {n} encontradas',hint:'Pista',
@@ -258,8 +295,8 @@ werr_short:'Bitte mindestens 2 Buchstaben.',werr_long:'Das sind {n} Buchstaben. 
 s2_h:'Wähle einen Look',themes:['Mitternacht','Liebe','Party','Hochzeit','Abendrot'],
 s3_h:'Wie schwer soll es sein?',diff:[['Ganz leicht','Quer & senkrecht'],['Leicht','Plus diagonal'],['Etwas kniffliger','Alle Richtungen']],mystery:'Geheimmodus: keine Wortliste zeigen, nur Striche für jeden Buchstaben',
 s4_h:'Was erscheint am Ende?',s4_p:'Das ist die Überraschung, die sie sehen, sobald alle Wörter gefunden sind.',msg_l:'Deine Nachricht',msg_ph:'Schreib sie wie eine kleine Karte. Zum Beispiel: Willst du mich heiraten?',opt:'(optional)',
-link_l:'Link hinzufügen',link_ph:'https://… deine Einladung, Playlist, ein Foto',btn_l:'Text auf dem Button',btn_ph:'Öffnen',sign_l:'Unterschrift',sign_ph:'Dein Name',head_l:'Überschrift',head_def:'Eine Nachricht für dich',
-pv:'Vorschau: du kannst es spielen',shuffle:'Buchstaben mischen',empty_sub:'Hier erscheint dein Rätsel',empty_ov:'Tipp dein erstes Wort\nin Schritt 1 ein',
+link_l:'Link hinzufügen',link_ph:'https://… deine Einladung, Playlist, ein Foto',btn_l:'Text auf dem Button',btn_ph:'Öffnen',sign_l:'Dein Name',sign_ph:'Dein Name',head_l:'Titel über dem Rätsel',head_def:'Eine Nachricht für dich',
+link_h:'Fügt unter deiner Nachricht einen Button hinzu, zum Beispiel zu deiner Einladung, einer Playlist oder einem Foto.',sign_h:'Erscheint als „Von …“ über dem Rätsel und unter deiner Nachricht.',head_h:'Wenn du es leer lässt, steht dort „{d}“.',gif_l:'GIF hinzufügen',gif_h:'Wähle ein GIF, das zusammen mit deiner Nachricht erscheint.',gif_go:'✨ GIFs für meine Nachricht vorschlagen',gif_ph:'GIFs suchen',gif_s:'Suchen',gif_rm:'GIF entfernen',gif_busy:'Die GIFs machen gerade eine kurze Pause. Versuch es gleich nochmal.',gif_err:'GIFs konnten gerade nicht geladen werden.',gif_none:'Keine GIFs gefunden. Versuch ein anderes Wort.',more:'Weitere Optionen: Link, dein Name, Titel',pv:'Vorschau: du kannst es spielen',shuffle:'Buchstaben mischen',empty_sub:'Hier erscheint dein Rätsel',empty_ov:'Tipp dein erstes Wort\nin Schritt 1 ein',
 create:'Meinen Link erstellen',miss_both:'Füg mindestens ein Wort und deine Nachricht hinzu.',miss_w:'Füg in Schritt 1 mindestens ein Wort hinzu.',miss_m:'Schreib in Schritt 4 deine Nachricht.',
 ready:'Deine Nachricht ist fertig 🎉',copy:'Link kopieren',copied:'Kopiert!',selcopy:'Markieren & kopieren',wa:'Per WhatsApp senden',open:'So sehen sie es',tip:'Tipp: schick es ohne Erklärung, einfach „öffne das 🙂“.',again:'Neue Nachricht erstellen',
 from:'Von {f} · ',find1:'Finde das versteckte Wort. Zieh über die Buchstaben.',findn:'Finde die {n} versteckten Wörter. Zieh über die Buchstaben.',cnt:'{a} von {n} gefunden',hint:'Hinweis',
@@ -271,8 +308,8 @@ werr_short:'Au moins 2 lettres, s’il te plaît.',werr_long:'Ça fait {n} lettr
 s2_h:'Choisis un style',themes:['Minuit','Amour','Fête','Mariage','Crépuscule'],
 s3_h:'Quelle difficulté ?',diff:[['Très facile','Horizontal et vertical'],['Facile','Avec diagonales'],['Un peu corsé','Dans tous les sens']],mystery:'Mode mystère : ne pas montrer la liste, seulement un tiret par lettre',
 s4_h:'Qu’est-ce qui apparaît à la fin ?',s4_p:'C’est la surprise qu’on découvre une fois tous les mots trouvés.',msg_l:'Ton message',msg_ph:'Écris-le comme une petite carte. Par exemple : Veux-tu m’épouser ?',opt:'(facultatif)',
-link_l:'Ajoute un lien',link_ph:'https://… ton invitation, une playlist, une photo',btn_l:'Texte du bouton',btn_ph:'Ouvrir',sign_l:'Signe-le',sign_ph:'Ton prénom',head_l:'Titre',head_def:'Un message pour toi',
-pv:'Aperçu : tu peux y jouer',shuffle:'Mélanger les lettres',empty_sub:'Ta grille apparaîtra ici',empty_ov:'Écris ton premier mot\nà l’étape 1',
+link_l:'Ajoute un lien',link_ph:'https://… ton invitation, une playlist, une photo',btn_l:'Texte du bouton',btn_ph:'Ouvrir',sign_l:'Ton prénom',sign_ph:'Ton prénom',head_l:'Titre au-dessus de la grille',head_def:'Un message pour toi',
+link_h:'Ajoute un bouton sous ton message, par exemple vers ton invitation, une playlist ou une photo.',sign_h:'Affiché comme « De … » au-dessus de la grille et sous ton message.',head_h:'Si tu le laisses vide, il affichera « {d} ».',gif_l:'Ajoute un GIF',gif_h:'Choisis un GIF qui apparaîtra avec ton message.',gif_go:'✨ Suggérer des GIFs pour mon message',gif_ph:'Chercher des GIFs',gif_s:'Chercher',gif_rm:'Retirer le GIF',gif_busy:'Les GIFs font une petite pause. Réessaie dans un moment.',gif_err:'Impossible de charger les GIFs pour l’instant.',gif_none:'Aucun GIF trouvé. Essaie un autre mot.',more:'Plus d’options : lien, ton prénom, titre',pv:'Aperçu : tu peux y jouer',shuffle:'Mélanger les lettres',empty_sub:'Ta grille apparaîtra ici',empty_ov:'Écris ton premier mot\nà l’étape 1',
 create:'Créer mon lien',miss_both:'Ajoute au moins un mot et ton message.',miss_w:'Ajoute au moins un mot à l’étape 1.',miss_m:'Écris ton message à l’étape 4.',
 ready:'Ton message est prêt 🎉',copy:'Copier le lien',copied:'Copié !',selcopy:'Sélectionne et copie',wa:'Envoyer sur WhatsApp',open:'Voir comme eux',tip:'Astuce : envoie-le sans rien expliquer, juste « ouvre ça 🙂 ».',again:'Créer un nouveau message',
 from:'De {f} · ',find1:'Trouve le mot caché. Glisse sur les lettres.',findn:'Trouve les {n} mots cachés. Glisse sur les lettres.',cnt:'{a} sur {n} trouvés',hint:'Indice',
@@ -284,8 +321,8 @@ werr_short:'Use pelo menos 2 letras.',werr_long:'São {n} letras. Use no máximo
 s2_h:'Escolha um visual',themes:['Meia-noite','Amor','Festa','Casamento','Pôr do sol'],
 s3_h:'Qual a dificuldade?',diff:[['Bem fácil','Horizontal e vertical'],['Fácil','Com diagonais'],['Um desafio','Em qualquer direção']],mystery:'Modo mistério: não mostrar a lista, só um espaço para cada letra',
 s4_h:'O que aparece no final?',s4_p:'É a surpresa que a pessoa vê quando encontra todas as palavras.',msg_l:'Sua mensagem',msg_ph:'Escreva como um cartãozinho. Por exemplo: Quer casar comigo?',opt:'(opcional)',
-link_l:'Adicione um link',link_ph:'https://… seu convite, uma playlist, uma foto',btn_l:'Texto do botão',btn_ph:'Abrir',sign_l:'Assine',sign_ph:'Seu nome',head_l:'Título',head_def:'Você recebeu um recado',
-pv:'Prévia: dá para jogar',shuffle:'Embaralhar letras',empty_sub:'Seu caça-palavras aparece aqui',empty_ov:'Digite sua primeira palavra\nno passo 1',
+link_l:'Adicione um link',link_ph:'https://… seu convite, uma playlist, uma foto',btn_l:'Texto do botão',btn_ph:'Abrir',sign_l:'Seu nome',sign_ph:'Seu nome',head_l:'Título acima do caça-palavras',head_def:'Você recebeu um recado',
+link_h:'Adiciona um botão abaixo da sua mensagem, por exemplo para o seu convite, uma playlist ou uma foto.',sign_h:'Aparece como “De …” acima do caça-palavras e abaixo da sua mensagem.',head_h:'Se deixar vazio, vai aparecer “{d}”.',gif_l:'Adicione um GIF',gif_h:'Escolha um GIF que aparece junto com a sua mensagem.',gif_go:'✨ Sugerir GIFs para o meu recado',gif_ph:'Buscar GIFs',gif_s:'Buscar',gif_rm:'Remover GIF',gif_busy:'Os GIFs estão dando uma pausa. Tente de novo daqui a pouco.',gif_err:'Não foi possível carregar os GIFs agora.',gif_none:'Nenhum GIF encontrado. Tente outra palavra.',more:'Mais opções: link, seu nome, título',pv:'Prévia: dá para jogar',shuffle:'Embaralhar letras',empty_sub:'Seu caça-palavras aparece aqui',empty_ov:'Digite sua primeira palavra\nno passo 1',
 create:'Criar meu link',miss_both:'Adicione pelo menos uma palavra e sua mensagem.',miss_w:'Adicione pelo menos uma palavra no passo 1.',miss_m:'Escreva sua mensagem no passo 4.',
 ready:'Seu recado está pronto 🎉',copy:'Copiar link',copied:'Copiado!',selcopy:'Selecione e copie',wa:'Enviar pelo WhatsApp',open:'Ver como a pessoa vai ver',tip:'Dica: mande sem explicar nada, só “abre isso 🙂”.',again:'Criar um novo recado',
 from:'De {f} · ',find1:'Encontre a palavra escondida. Deslize sobre as letras.',findn:'Encontre as {n} palavras escondidas. Deslize sobre as letras.',cnt:'{a} de {n} encontradas',hint:'Dica',
@@ -297,8 +334,8 @@ werr_short:'Usa almeno 2 lettere.',werr_long:'Sono {n} lettere. Massimo {max}, o
 s2_h:'Scegli uno stile',themes:['Mezzanotte','Amore','Festa','Matrimonio','Tramonto'],
 s3_h:'Quanto deve essere difficile?',diff:[['Facilissimo','Orizzontale e verticale'],['Facile','Con diagonali'],['Una sfida','In tutte le direzioni']],mystery:'Modalità mistero: non mostrare l’elenco, solo un trattino per ogni lettera',
 s4_h:'Cosa appare alla fine?',s4_p:'È la sorpresa che vedranno dopo aver trovato tutte le parole.',msg_l:'Il tuo messaggio',msg_ph:'Scrivilo come un bigliettino. Per esempio: Vuoi sposarmi?',opt:'(facoltativo)',
-link_l:'Aggiungi un link',link_ph:'https://… il tuo invito, una playlist, una foto',btn_l:'Testo del pulsante',btn_ph:'Apri',sign_l:'Firmalo',sign_ph:'Il tuo nome',head_l:'Titolo',head_def:'Hai un messaggio',
-pv:'Anteprima: puoi giocarci',shuffle:'Mescola le lettere',empty_sub:'Qui apparirà il tuo crucipuzzle',empty_ov:'Scrivi la tua prima parola\nal passaggio 1',
+link_l:'Aggiungi un link',link_ph:'https://… il tuo invito, una playlist, una foto',btn_l:'Testo del pulsante',btn_ph:'Apri',sign_l:'Il tuo nome',sign_ph:'Il tuo nome',head_l:'Titolo sopra il crucipuzzle',head_def:'Hai un messaggio',
+link_h:'Aggiunge un pulsante sotto il tuo messaggio, per esempio al tuo invito, a una playlist o a una foto.',sign_h:'Appare come “Da …” sopra il crucipuzzle e sotto il tuo messaggio.',head_h:'Se lo lasci vuoto, comparirà “{d}”.',gif_l:'Aggiungi una GIF',gif_h:'Scegli una GIF che appare insieme al tuo messaggio.',gif_go:'✨ Suggerisci GIF per il mio messaggio',gif_ph:'Cerca GIF',gif_s:'Cerca',gif_rm:'Rimuovi GIF',gif_busy:'Le GIF si stanno prendendo una pausa. Riprova tra poco.',gif_err:'Impossibile caricare le GIF adesso.',gif_none:'Nessuna GIF trovata. Prova un’altra parola.',more:'Altre opzioni: link, il tuo nome, titolo',pv:'Anteprima: puoi giocarci',shuffle:'Mescola le lettere',empty_sub:'Qui apparirà il tuo crucipuzzle',empty_ov:'Scrivi la tua prima parola\nal passaggio 1',
 create:'Crea il mio link',miss_both:'Aggiungi almeno una parola e il tuo messaggio.',miss_w:'Aggiungi almeno una parola al passaggio 1.',miss_m:'Scrivi il tuo messaggio al passaggio 4.',
 ready:'Il tuo messaggio è pronto 🎉',copy:'Copia link',copied:'Copiato!',selcopy:'Seleziona e copia',wa:'Invia su WhatsApp',open:'Guardalo come lo vedranno',tip:'Consiglio: mandalo senza spiegare niente, solo “aprilo 🙂”.',again:'Crea un nuovo messaggio',
 from:'Da {f} · ',find1:'Trova la parola nascosta. Trascina sulle lettere.',findn:'Trova le {n} parole nascoste. Trascina sulle lettere.',cnt:'{a} di {n} trovate',hint:'Aiuto',
@@ -315,7 +352,7 @@ function detectLang(){
 }
 function applyLang(){
   document.documentElement.lang=lang;$('#lang').value=lang;
-  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=T(el.dataset.t));
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=T(el.dataset.t,{d:T('head_def')}));
   document.querySelectorAll('[data-tp]').forEach(el=>el.placeholder=T(el.dataset.tp));
   $('#s1p').innerHTML=esc(T('s1_p',{ex:'\u0000'})).replace('\u0000','<b>'+esc(T('ex'))+'</b>');
   drawPickers();renumber();changed();
@@ -425,6 +462,9 @@ function reveal(d){
   $('#again').textContent=t('again_p');$('#own').textContent=t('own');
   const u=safeUrl(d.l||''),a=$('#doneLink');
   a.hidden=!u;if(u){a.href=u;a.textContent=d.ll||t('openbtn')}
+  const gi=$('#doneGif'),gv=$('#gvia'),gid=gifId(d.g);
+  gi.hidden=gv.hidden=!gid;
+  if(gid){gi.onerror=()=>{gi.onerror=null;gi.src=gifUrl(gid,1)};gi.src=gifUrl(gid)}
   $('#done').hidden=false;confetti(th(d).col);
 }
 $('#again').addEventListener('click',()=>$('#done').hidden=true);
@@ -474,7 +514,7 @@ function checkRows(){
     if(m){const p=document.createElement('p');p.className='werr';p.textContent=m;r.after(p)}
   });
 }
-function data(){return{f:F('from').value.trim(),t:F('title').value.trim(),w:cleanWords(rawWords()),h:F('mystery').checked?1:0,m:F('msg').value.trim(),l:safeUrl(F('link').value.trim()),ll:F('linkLabel').value.trim(),th:theme,dl:diff,lg:lang,s:seed}}
+function data(){return{f:F('from').value.trim(),t:F('title').value.trim(),w:cleanWords(rawWords()),h:F('mystery').checked?1:0,m:F('msg').value.trim(),l:safeUrl(F('link').value.trim()),ll:F('linkLabel').value.trim(),th:theme,dl:diff,lg:lang,s:seed,...(gifSel?{g:gifSel}:{})}}
 function emptyPreview(){
   const N=6;
   $('#pv').innerHTML=`<div class="pz empty"><h2>${esc(F('title').value.trim()||T('head_def'))}</h2><p class="sub">${esc(T('empty_sub'))}</p><div style="position:relative"><div class="grid" style="--n:${N}">${'<div>A</div>'.repeat(N*N)}</div><p class="ov">${esc(T('empty_ov'))}</p></div></div>`;
@@ -486,13 +526,14 @@ let tm;function changed(){
   $('#goBtn').disabled=!(okW&&okM);
   $('#miss').textContent=okW&&okM?'':!okW&&!okM?T('miss_both'):!okW?T('miss_w'):T('miss_m');
   $('#shuffle').hidden=!okW;
+  $('#btnRow').hidden=!F('link').value.trim();
   clearTimeout(tm);tm=setTimeout(()=>{if(!okW)emptyPreview();else mount($('#pv'),d,()=>reveal(d))},120);
 }
 function resetForm(){
   $('#form').reset();$('#wl').innerHTML='';for(let i=0;i<3;i++)addRow();
-  seed=Math.random()*1e9|0;setTheme(0);setDiff(1);changed();
+  seed=Math.random()*1e9|0;gifSel='';$('#gifSel').hidden=true;$('#gifPick').hidden=true;$('#gifGo').hidden=false;$('#gifGrid').innerHTML='';$('#more').open=false;setTheme(0);setDiff(1);changed();
 }
-$('#form').addEventListener('input',changed);
+$('#form').addEventListener('input',e=>{if(e.target.id!=='gifQ')changed()});
 $('#lang').addEventListener('change',e=>{lang=e.target.value;try{localStorage.setItem('ygan-lang',lang)}catch(_){}applyLang()});
 $('#shuffle').addEventListener('click',()=>{seed=Math.random()*1e9|0;changed()});
 $('#again2').addEventListener('click',()=>{resetForm();scrollTo({top:0,behavior:'smooth'});$('#wl input').focus()});
@@ -506,6 +547,61 @@ $('#form').addEventListener('submit',e=>{
 });
 $('#copy').addEventListener('click',async()=>{const v=F('shareUrl').value;try{await navigator.clipboard.writeText(v);$('#copy').textContent=T('copied')}catch(_){F('shareUrl').select();$('#copy').textContent=T('selcopy')}setTimeout(()=>$('#copy').textContent=T('copy'),1600)});
 $('#open').addEventListener('click',()=>{location.hash=F('shareUrl').value.split('#')[1]});
+
+
+/* ---------- GIFs (GIPHY) ---------- */
+const GIPHY_KEY='38nXaGWiwl97Mg0rxn5mfixpRW8qmH99';
+const gifId=x=>typeof x==='string'&&/^[A-Za-z0-9]{4,40}$/.test(x)?x:'';
+const gifUrl=(id,full)=>full?`https://media.giphy.com/media/${id}/giphy.gif`:`https://media.giphy.com/media/${id}/200.webp`;
+const INTENTS=[
+ [/marry|propos|heirat|antrag|casar|cásate|épouse|epouse|spos/i,'will you marry me'],
+ [/wedding|hochzeit|boda|mariage|casamento|matrimon|save the date/i,'wedding'],
+ [/birthday|geburtstag|cumple|anniversaire|aniversári|compleanno|bday/i,'happy birthday'],
+ [/miss|vermiss|extraño|echo de menos|manque|saudade|manchi/i,'miss you'],
+ [/sorry|entschuldig|perd[oó]n|lo siento|désolé|desculp|scusa/i,'sorry'],
+ [/thank|danke|gracias|merci|obrigad|grazie/i,'thank you'],
+ [/congrat|gratul|felicidad|félicit|parab[eé]ns/i,'congratulations'],
+ [/baby|bebé|bébé|bebê|pregnan|schwanger|embarazad|enceinte|grávid|incinta/i,'baby announcement'],
+ [/party|fiesta|feier|fête|festa|invit|einlad|convit/i,'party'],
+ [/love|liebe|amor|amour|amore|quiero|ti amo|t'aime|te amo/i,'i love you']
+];
+const THEME_Q=['surprise','love','celebrate','wedding','happy'];
+let gifSel='';const gifCache=new Map();
+function gifIdeas(){
+  const txt=[...rawWords(),F('msg').value].join(' ');
+  const out=[];for(const [re,q] of INTENTS)if(re.test(txt))out.push(q);
+  out.push(THEME_Q[theme]);out.push('happy dance');
+  return [...new Set(out)].slice(0,4);
+}
+function drawIdeas(){$('#gifIdeas').innerHTML=gifIdeas().map(q=>`<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}
+async function gifSearch(q){
+  q=q.trim();if(!q)return;F('gifQ').value=q;
+  const msg=$('#gifMsg'),grid=$('#gifGrid');msg.textContent='…';
+  try{
+    let data=gifCache.get(q);
+    if(!data){
+      const r=await fetch(`https://api.giphy.com/v1/gifs/search?api_key=${GIPHY_KEY}&q=${encodeURIComponent(q)}&limit=12&rating=g&lang=${lang}`);
+      if(r.status===429){msg.textContent=T('gif_busy');return}
+      if(!r.ok)throw 0;
+      data=(await r.json()).data||[];gifCache.set(q,data);
+    }
+    msg.textContent=data.length?'':T('gif_none');
+    grid.innerHTML=data.map(g=>{const id=gifId(g.id);if(!id)return '';const im=g.images&&(g.images.fixed_height_small||g.images.fixed_height)||{};const src=im.webp||im.url||gifUrl(id);
+      return `<button type="button" data-id="${id}" aria-pressed="${id===gifSel}"><img src="${esc(src)}" alt="${esc(g.title||'GIF')}" loading="lazy"></button>`}).join('');
+  }catch(_){msg.textContent=T('gif_err')}
+}
+function setGif(id){
+  gifSel=gifId(id);$('#gifSel').hidden=!gifSel;
+  if(gifSel)$('#gifSelImg').src=gifUrl(gifSel);
+  $('#gifGrid').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===gifSel));
+  changed();
+}
+$('#gifGo').addEventListener('click',()=>{$('#gifPick').hidden=false;$('#gifGo').hidden=true;drawIdeas();gifSearch(gifIdeas()[0])});
+$('#gifIdeas').addEventListener('click',e=>{const b=e.target.closest('button');if(b)gifSearch(b.dataset.q)});
+$('#gifS').addEventListener('click',()=>gifSearch(F('gifQ').value));
+F('gifQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();gifSearch(F('gifQ').value)}});
+$('#gifGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setGif(b.dataset.id===gifSel?'':b.dataset.id)});
+$('#gifRm').addEventListener('click',()=>setGif(''));
 
 /* ---------- routing ---------- */
 const goHome=e=>{e.preventDefault();$('#done').hidden=true;history.replaceState(null,'',location.pathname+location.search);resetForm();route();scrollTo(0,0)};
