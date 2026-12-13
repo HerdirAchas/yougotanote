@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>You Got a Note</title>
+<title>You Got a Note · Hide a secret message in a word search</title>
+<link rel="canonical" href="https://yougotanote.com/">
 <meta name="claude:search" content="A personal word search puzzle maker in six languages. You type up to six hidden words and a secret message or link, pick a design and a difficulty in four guided steps, and get a link to send by WhatsApp or DM. The person who opens it drags across a small letter grid to find the words, then the message is revealed with confetti. Also called You Got a Note, a hidden-message greeting card or puzzle invitation.">
-<meta name="description" content="Someone hid a message for you. Find the words to reveal it.">
+<meta name="description" content="Make a free personal word search with a hidden message. Perfect for proposals, birthdays, baby news and invitations. Send the link on WhatsApp or anywhere.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="You Got a Note">
 <meta property="og:title" content="You got a note 💌">
@@ -107,23 +108,34 @@ textarea{resize:vertical;min-height:84px}
 .btns a,.btns button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none}
 .b1{background:var(--sel);color:#10213f}.b2{background:#25d366;color:#0b2b17}.b3{background:transparent;color:var(--ink);border:1px solid var(--line)!important}
 .note{font-size:13px;color:var(--dim);margin:10px 0 0}
+.b4{background:var(--bg);color:var(--ink);border:1px solid var(--line)!important}
+.share2{margin-top:14px}
+.share2 p{font-size:13px;color:var(--dim);margin:0 0 6px}
+.share2 .btns a,.share2 .btns button{min-height:38px;padding:0 14px;font-size:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 
 .ichips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
 .ichips button{background:var(--bg);color:var(--ink);border:1px solid var(--line);min-height:36px;padding:0 12px;font-weight:500;font-size:14px}
 .ichips button:hover{border-color:var(--sel)}
 .gifBox{margin-top:14px}
-#gifSel{display:flex;gap:12px;align-items:center;margin:4px 0 8px}#gifSel img{height:90px;max-width:60%;border-radius:10px;object-fit:cover}
-#gifSel button{background:transparent;color:var(--sel);border:1px solid var(--line)}
+#gifSel{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+#gifSel button{position:relative;padding:0;width:84px;height:84px;border-radius:12px;overflow:hidden;background:var(--bg);border:2px solid var(--sel);min-height:0}
+#gifSel img{width:100%;height:100%;object-fit:cover;display:block}
+#gifSel button span{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:#000b;color:#fff;font-size:16px;line-height:23px;text-align:center;font-weight:400}
+.gcount{font-size:13px;color:var(--dim);margin:0 0 10px}
 .gsearch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:10px 0}
 .gsearch button{background:var(--sel);color:#10213f}
 .gideas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .gideas button{background:var(--bg);color:var(--ink);border:1px solid var(--line);min-height:36px;padding:0 12px;font-weight:500;font-size:14px}
-.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.ggrid button{padding:0;border-radius:10px;overflow:hidden;background:var(--bg);aspect-ratio:4/3;border:3px solid transparent;min-height:0}
+.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:min(62vh,540px);overflow-y:auto;overscroll-behavior:contain;border-radius:12px;padding-right:2px}
+@media(max-width:480px){.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ggrid button{position:relative;padding:0;border-radius:12px;overflow:hidden;background:var(--bg);aspect-ratio:1;border:3px solid transparent;min-height:0}
 .ggrid button[aria-pressed=true]{border-color:var(--sel)}
+.ggrid button[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:var(--sel);color:#10213f;font-weight:700;line-height:28px}
+.gfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.gfoot button{background:var(--sel);color:#10213f;min-height:40px}
 .ggrid img{width:100%;height:100%;object-fit:cover;display:block}
 .gmsg{font-size:14px;color:var(--dim);margin:8px 0 0}.gmsg:empty{display:none}
-.gattr{font-size:11px;color:var(--dim);text-align:right;margin:6px 0 0;letter-spacing:.04em}
+.gattr{font-size:11px;color:var(--dim);margin:0;letter-spacing:.04em}
 .more{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
 .more summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--sel);padding:8px 0}
 #again2{background:transparent;color:var(--sel);padding:0;min-height:40px;margin-top:6px}
@@ -160,14 +172,15 @@ textarea{resize:vertical;min-height:84px}
       <label class="lab" for="msg"><span data-t="msg_l"></span> <span class="o" data-t="opt"></span></label>
       <textarea id="msg" maxlength="400" data-tp="msg_ph"></textarea>
       <div class="gifBox">
-        <div id="gifSel" hidden><img id="gifSelImg" alt="GIF"><button type="button" id="gifRm" data-t="gif_rm"></button></div>
-        <button type="button" class="add" id="gifGo" data-t="gif_go"></button>
+        <div id="gifSel" hidden></div>
+        <p class="gcount" id="gifCount" hidden></p>
+        <button type="button" class="add" id="gifGo"></button>
         <div id="gifPick" hidden>
           <div class="gsearch"><input type="text" id="gifQ" data-tp="gif_ph" aria-label="GIF"><button type="button" id="gifS" data-t="gif_s"></button></div>
           <div id="gifIdeas" class="gideas"></div>
           <div id="gifGrid" class="ggrid"></div>
           <p class="gmsg" id="gifMsg"></p>
-          <p class="gattr">Powered by GIPHY</p>
+          <div class="gfoot"><p class="gattr">Powered by GIPHY</p><button type="button" id="gifDone" data-t="gif_done"></button></div>
         </div>
       </div>
       <details class="more" id="more"><summary data-t="more"></summary>
@@ -193,13 +206,55 @@ textarea{resize:vertical;min-height:84px}
       <div class="btns">
         <button type="button" class="b1" id="copy" data-t="copy"></button>
         <a class="b2" id="wa" target="_blank" rel="noopener" data-t="wa"></a>
-        <button type="button" class="b3" id="open" data-t="open"></button>
+        <button type="button" class="b4" id="nshare" data-t="share_native" hidden></button>
       </div>
+      <div class="share2"><p data-t="share_more"></p>
+      <div class="btns">
+        <a id="shTg" target="_blank" rel="noopener">Telegram</a>
+        <a id="shMs" class="mob" hidden>Messenger</a>
+        <a id="shFb" target="_blank" rel="noopener">Facebook</a>
+        <a id="shX" target="_blank" rel="noopener">X</a>
+        <a id="shMail" data-t="email"></a>
+        <a id="shSms" class="mob" data-t="sms" hidden></a>
+      </div></div>
+      <div class="btns" style="margin-top:12px"><button type="button" class="b3" id="open" data-t="open"></button></div>
       <button type="button" id="again2" data-t="again"></button>
     </div>
-    <div id="adCreate"></div>
+    <div id="adCreate" class="ad"></div>
   </section>
 </main>
+
+<style>
+#info{max-width:1240px;margin:auto;padding:10px 20px 40px}
+#info h2{font-size:clamp(24px,4vw,32px);font-weight:700;margin:34px 0 14px}
+#info .sub2{color:var(--dim);margin:-6px 0 14px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
+.how li,.idea{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px}
+.how b{display:block;font:600 18px/1.2 Fredoka,sans-serif;margin-bottom:4px}
+.how span{color:var(--dim);font-size:15px}
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.ideas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.ideas{grid-template-columns:minmax(0,1fr)}}
+.idea{display:flex;flex-direction:column;gap:8px;text-align:left;color:var(--ink);font-weight:400;min-height:0;padding:16px 18px;border-radius:18px}
+.idea:hover{border-color:var(--sel)}
+.idea b{font:600 18px/1.2 Fredoka,sans-serif}
+.idea .w{font:600 14px Fredoka,sans-serif;letter-spacing:.06em;color:var(--sel)}
+.idea .m{color:var(--dim);font-size:14px}
+.idea .u{color:var(--sel);font-weight:700;font-size:14px;margin-top:auto}
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{cursor:pointer;font-weight:700;padding:10px 0}
+.faq p{color:var(--dim);margin:0 0 12px;max-width:70ch}
+footer.foot{max-width:1240px;margin:auto;padding:20px;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line)}
+footer.foot a{color:var(--ink)}
+.ad{margin:18px auto 0;max-width:728px;text-align:center}
+.ad:empty{display:none}
+</style>
+<section id="info">
+  <h2 data-t="how_h"></h2><ol class="how" id="how"></ol>
+  <h2 data-t="ideas_h"></h2><p class="sub2" data-t="ideas_p"></p><div class="ideas" id="ideas"></div>
+  <h2 data-t="faq_h"></h2><div class="faq" id="faq"></div>
+</section>
 
 <style>
 #play{max-width:520px;margin:auto;padding:0 16px 40px}
@@ -222,11 +277,14 @@ textarea{resize:vertical;min-height:84px}
 .peek{text-align:center;color:var(--dim);font-size:14px;margin:10px auto 0;max-width:440px}
 .pzFoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--dim);font-size:14px;max-width:440px;margin-inline:auto}
 .pzFoot button{background:transparent;color:var(--ink);border:1px solid var(--line);min-height:40px;padding:0 16px}
+.mkOwn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.mkOwn:hover{border-color:var(--sel)}
 </style>
-<main id="play" hidden><header class="top"><a class="logo" href="#" id="home"><i>N</i>You Got a Note</a></header><div id="board"></div></main>
+<main id="play" hidden><header class="top"><a class="logo" href="#" id="home"><i>N</i>You Got a Note</a><a class="mkOwn" id="mkOwn" href="/" target="_blank" rel="noopener">✍️ <span></span></a></header><div id="board"></div><div id="adPlay" class="ad"></div></main>
+<footer class="foot"><span data-t="foot"></span><a href="/privacy.html" data-t="privacy"></a></footer>
 
 <style>
-#done{position:fixed;inset:0;background:#0b1226d9;display:grid;place-items:center;padding:20px;z-index:10}
+#done{position:fixed;inset:0;background:#0b1226d9;display:grid;place-items:center;place-items:safe center;padding:20px;z-index:10;overflow-y:auto}
 #done .card{background:var(--tile);color:var(--txt);border-radius:24px;padding:30px 24px;max-width:440px;width:100%;text-align:center;animation:pop .5s cubic-bezier(.2,1.6,.4,1);box-shadow:0 0 0 6px var(--acc)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 #done small{display:block;font-weight:700;color:var(--acc);font-size:14px;margin-bottom:10px}
@@ -234,7 +292,11 @@ textarea{resize:vertical;min-height:84px}
 #done .m{font-family:var(--hf),Fredoka,sans-serif;font-weight:600;font-size:clamp(24px,6vw,32px);line-height:1.2;white-space:pre-wrap;overflow-wrap:anywhere}
 #done .by{margin:12px 0 0;opacity:.7}
 .dintro{margin:0 0 6px;font-size:17px;opacity:.8;overflow-wrap:anywhere}
-#doneGif{display:block;max-width:100%;max-height:230px;margin:0 auto 6px;border-radius:14px}
+#doneGifs{display:grid;gap:6px;margin:0 auto 6px}
+#doneGifs img{display:block;width:100%;max-height:230px;object-fit:contain;border-radius:14px}
+#doneGifs.multi{grid-template-columns:1fr 1fr}
+#doneGifs.multi img{height:140px;max-height:none;object-fit:cover}
+#doneGifs.n3 img:first-child{grid-column:1/-1}
 .gvia{font-size:11px;opacity:.6;margin:0 0 12px}
 #done .acts{display:flex;flex-direction:column;gap:10px;margin-top:22px}
 #done .acts a,#done .acts button{display:flex;justify-content:center;align-items:center;min-height:50px;border-radius:999px;font-weight:700;text-decoration:none}
@@ -247,7 +309,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:11}
 <div id="done" hidden role="dialog" aria-modal="true" aria-labelledby="doneMsg">
   <div class="card">
     <small id="doneTop"></small>
-    <img id="doneGif" alt="GIF" hidden><p class="gvia" id="gvia" hidden>via GIPHY</p>
+    <div id="doneGifs" hidden></div><p class="gvia" id="gvia" hidden>via GIPHY</p>
     <p class="dintro" id="doneIntro" hidden></p>
     <div class="m" id="doneMsg"></div>
     <p class="by" id="doneBy"></p>
@@ -261,6 +323,13 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:11}
 <canvas id="fx"></canvas>
 
 <script>
+/* ---------- settings: fill these in when you have the accounts ---------- */
+const CFG={
+  adClient:'',      /* AdSense publisher ID, e.g. 'ca-pub-1234567890123456' */
+  adSlotCreate:'',  /* AdSense ad unit ID shown under the creator */
+  adSlotPlay:'',    /* AdSense ad unit ID shown under a received puzzle */
+  goatcounter:''    /* GoatCounter site code, e.g. 'yougotanote' (free, cookie-free visitor counts) */
+};
 {
 const $=s=>document.querySelector(s);
 
@@ -345,6 +414,46 @@ from:'Da {f} · ',find1:'Trascina sulle lettere per trovare la parola.',findn:'T
 nofit:'Queste parole non ci stanno. Prova con parole più corte o meno parole.',addone:'Aggiungi almeno una parola per vedere il crucipuzzle.',
 found_all:'Le hai trovate tutte!',again_p:'Rivedi il crucipuzzle',own:'Crea il tuo messaggio →',did:'Ce l’hai fatta!',openbtn:'Apri',wa_text:'Hai un messaggio 🙂'}
 };
+/* ---------- added strings (Dec 2026) ---------- */
+const L2={
+en:{own_short:'Make your own',share_more:'More ways to send',share_native:'Share…',email:'Email',sms:'SMS',gif_more:'✨ Add another GIF',gif_count:'{a} of {max} GIFs · tap one to remove it',gif_max:'That’s the limit of {max} GIFs. Tap a chosen one to remove it.',gif_done:'Done',
+how_h:'How it works',how:[['Type your words','Add up to six words that spell out your secret, like WILL YOU MARRY ME.'],['Add your surprise','Write the message they see at the end, and add GIFs or a link if you like.'],['Send the link','Share it on WhatsApp or anywhere else. They find the words and your note pops up.']],
+ideas_h:'Ideas to get you started',ideas_p:'Tap one to fill in the puzzle, then make it your own.',use:'Use this →',
+ideas:[['Marriage proposal',['WILL','YOU','MARRY','ME'],'Will you marry me? 💍',1],['Birthday surprise',['HAPPY','BIRTHDAY','CAKE','PARTY'],'Happy birthday! Dinner is on me tonight 🎂',2],['Baby news',['BABY','ON','THE','WAY'],'We’re having a baby! 👶',4],['Save the date',['WE','ARE','GETTING','MARRIED'],'We’re getting married! Your invitation is on its way 💌',3],['Party invite',['YOU','ARE','INVITED'],'Party at ours, Saturday at 8 pm 🎉',2],['Missing you',['MISS','YOU','LOTS'],'Can’t wait to see you again ❤️',0]],
+faq_h:'Questions',faq:[['Is it free?','Yes. You Got a Note is free and you don’t need an account.'],['Where is my message stored?','Nowhere on our side. Your words and message are packed into the link itself, so only people with the link can open your note.'],['Can I send it on Instagram, Telegram or by email?','Yes. Copy the link and paste it into any chat, or use the share buttons once your note is ready.'],['Does it work on phones?','Yes, it’s made for phones. Drag your finger across the letters to find each word.']],
+privacy:'Privacy',foot:'Free to use. Your notes live only in the links you share.'},
+es:{own_short:'Crea la tuya',share_more:'Más formas de enviar',share_native:'Compartir…',email:'Correo',sms:'SMS',gif_more:'✨ Añadir otro GIF',gif_count:'{a} de {max} GIFs · toca uno para quitarlo',gif_max:'Ese es el máximo de {max} GIFs. Toca uno elegido para quitarlo.',gif_done:'Listo',
+how_h:'Cómo funciona',how:[['Escribe tus palabras','Añade hasta seis palabras que formen tu secreto, como TE QUIERO MUCHO.'],['Añade tu sorpresa','Escribe el mensaje que verán al final y añade GIFs o un enlace si quieres.'],['Envía el enlace','Compártelo por WhatsApp o donde quieras. Encuentran las palabras y aparece tu nota.']],
+ideas_h:'Ideas para empezar',ideas_p:'Toca una para rellenar la sopa de letras y luego hazla tuya.',use:'Usar esta →',
+ideas:[['Pedida de mano',['QUIERES','CASARTE','CONMIGO'],'¿Quieres casarte conmigo? 💍',1],['Sorpresa de cumpleaños',['FELIZ','CUMPLE','PASTEL','FIESTA'],'¡Feliz cumpleaños! Esta noche invito yo 🎂',2],['Bebé en camino',['UN','BEBÉ','EN','CAMINO'],'¡Vamos a tener un bebé! 👶',4],['Reserva la fecha',['NOS','CASAMOS'],'¡Nos casamos! Tu invitación está en camino 💌',3],['Invitación a una fiesta',['ESTÁS','INVITADO'],'Fiesta en casa, el sábado a las 20:00 🎉',2],['Te extraño',['TE','EXTRAÑO','MUCHO'],'¡Tengo muchas ganas de verte! ❤️',0]],
+faq_h:'Preguntas',faq:[['¿Es gratis?','Sí. You Got a Note es gratis y no necesitas una cuenta.'],['¿Dónde se guarda mi mensaje?','En ningún sitio de nuestra parte. Tus palabras y tu mensaje van dentro del propio enlace, así que solo quien tenga el enlace puede abrir tu nota.'],['¿Puedo enviarla por Instagram, Telegram o correo?','Sí. Copia el enlace y pégalo en cualquier chat, o usa los botones para compartir cuando tu nota esté lista.'],['¿Funciona en el móvil?','Sí, está hecha para el móvil. Desliza el dedo sobre las letras para encontrar cada palabra.']],
+privacy:'Privacidad',foot:'Gratis. Tus notas solo existen en los enlaces que compartes.'},
+de:{own_short:'Selbst erstellen',share_more:'Weitere Wege zum Senden',share_native:'Teilen…',email:'E-Mail',sms:'SMS',gif_more:'✨ Noch ein GIF hinzufügen',gif_count:'{a} von {max} GIFs · tipp eins an, um es zu entfernen',gif_max:'Mehr als {max} GIFs gehen nicht. Tipp ein gewähltes an, um es zu entfernen.',gif_done:'Fertig',
+how_h:'So funktioniert’s',how:[['Wörter eingeben','Bis zu sechs Wörter, die dein Geheimnis ergeben, zum Beispiel ICH LIEBE DICH.'],['Überraschung hinzufügen','Schreib die Nachricht, die am Ende erscheint, und füg GIFs oder einen Link hinzu, wenn du magst.'],['Link verschicken','Teil ihn per WhatsApp oder anderswo. Sie finden die Wörter, und deine Nachricht erscheint.']],
+ideas_h:'Ideen für den Anfang',ideas_p:'Tipp eine an, um das Rätsel auszufüllen, und mach es dann zu deinem.',use:'Übernehmen →',
+ideas:[['Heiratsantrag',['WILLST','DU','MICH','HEIRATEN'],'Willst du mich heiraten? 💍',1],['Geburtstagsüberraschung',['ALLES','GUTE','TORTE','PARTY'],'Alles Gute zum Geburtstag! Heute Abend lade ich dich ein 🎂',2],['Babynews',['BABY','IST','UNTERWEGS'],'Wir bekommen ein Baby! 👶',4],['Save the Date',['WIR','HEIRATEN'],'Wir heiraten! Die Einladung ist unterwegs 💌',3],['Partyeinladung',['DU','BIST','EINGELADEN'],'Party bei uns, Samstag um 20 Uhr 🎉',2],['Ich vermisse dich',['ICH','VERMISSE','DICH'],'Ich freu mich so, dich wiederzusehen ❤️',0]],
+faq_h:'Fragen',faq:[['Ist das kostenlos?','Ja. You Got a Note ist kostenlos und du brauchst kein Konto.'],['Wo wird meine Nachricht gespeichert?','Bei uns nirgends. Deine Wörter und deine Nachricht stecken im Link selbst, also kann sie nur öffnen, wer den Link hat.'],['Kann ich es über Instagram, Telegram oder per E-Mail schicken?','Ja. Kopier den Link und füg ihn in jeden Chat ein, oder nutz die Teilen-Buttons, sobald deine Nachricht fertig ist.'],['Funktioniert es auf dem Handy?','Ja, es ist fürs Handy gemacht. Zieh den Finger über die Buchstaben, um jedes Wort zu finden.']],
+privacy:'Datenschutz',foot:'Kostenlos. Deine Nachrichten gibt es nur in den Links, die du teilst.'},
+fr:{own_short:'Crée le tien',share_more:'Autres façons d’envoyer',share_native:'Partager…',email:'E-mail',sms:'SMS',gif_more:'✨ Ajouter un autre GIF',gif_count:'{a} sur {max} GIFs · touche-en un pour le retirer',gif_max:'C’est le maximum de {max} GIFs. Touche un GIF choisi pour le retirer.',gif_done:'OK',
+how_h:'Comment ça marche',how:[['Écris tes mots','Jusqu’à six mots qui forment ton secret, comme TU ME MANQUES.'],['Ajoute ta surprise','Écris le message qui apparaît à la fin, et ajoute des GIFs ou un lien si tu veux.'],['Envoie le lien','Partage-le sur WhatsApp ou ailleurs. On trouve les mots et ton message apparaît.']],
+ideas_h:'Des idées pour commencer',ideas_p:'Touche une idée pour remplir la grille, puis personnalise-la.',use:'Utiliser →',
+ideas:[['Demande en mariage',['VEUX','TU','M’ÉPOUSER'],'Veux-tu m’épouser ? 💍',1],['Surprise d’anniversaire',['JOYEUX','ANNIV','GÂTEAU','FÊTE'],'Joyeux anniversaire ! Ce soir, c’est moi qui invite 🎂',2],['Bébé en route',['UN','BÉBÉ','ARRIVE'],'On attend un bébé ! 👶',4],['Save the date',['ON','SE','MARIE'],'On se marie ! Ton invitation arrive bientôt 💌',3],['Invitation à une fête',['TU','ES','INVITÉ'],'Fête chez nous samedi à 20 h 🎉',2],['Tu me manques',['TU','ME','MANQUES'],'J’ai hâte de te revoir ❤️',0]],
+faq_h:'Questions',faq:[['C’est gratuit ?','Oui. You Got a Note est gratuit et sans compte.'],['Où est stocké mon message ?','Nulle part chez nous. Tes mots et ton message sont contenus dans le lien lui-même : seules les personnes qui ont le lien peuvent ouvrir ton message.'],['Je peux l’envoyer sur Instagram, Telegram ou par e-mail ?','Oui. Copie le lien et colle-le dans n’importe quelle conversation, ou utilise les boutons de partage une fois ton message prêt.'],['Ça marche sur téléphone ?','Oui, c’est fait pour le téléphone. Glisse le doigt sur les lettres pour trouver chaque mot.']],
+privacy:'Confidentialité',foot:'Gratuit. Tes messages n’existent que dans les liens que tu partages.'},
+pt:{own_short:'Crie o seu',share_more:'Mais formas de enviar',share_native:'Compartilhar…',email:'E-mail',sms:'SMS',gif_more:'✨ Adicionar outro GIF',gif_count:'{a} de {max} GIFs · toque em um para remover',gif_max:'O máximo é {max} GIFs. Toque em um escolhido para remover.',gif_done:'Pronto',
+how_h:'Como funciona',how:[['Digite suas palavras','Adicione até seis palavras que formam o seu segredo, como EU TE AMO.'],['Adicione a surpresa','Escreva a mensagem que a pessoa vê no final e, se quiser, adicione GIFs ou um link.'],['Envie o link','Compartilhe pelo WhatsApp ou onde quiser. A pessoa acha as palavras e o seu recado aparece.']],
+ideas_h:'Ideias para começar',ideas_p:'Toque em uma para preencher o caça-palavras e depois deixe do seu jeito.',use:'Usar esta →',
+ideas:[['Pedido de casamento',['QUER','CASAR','COMIGO'],'Quer casar comigo? 💍',1],['Surpresa de aniversário',['FELIZ','NIVER','BOLO','FESTA'],'Feliz aniversário! Hoje o jantar é por minha conta 🎂',2],['Bebê a caminho',['VEM','AÍ','UM','BEBÊ'],'Vamos ter um bebê! 👶',4],['Reserve a data',['VAMOS','CASAR'],'Vamos casar! O convite já está a caminho 💌',3],['Convite para festa',['VOCÊ','ESTÁ','CONVIDADO'],'Festa lá em casa, sábado às 20h 🎉',2],['Saudade',['SAUDADE','DE','VOCÊ'],'Não vejo a hora de te ver ❤️',0]],
+faq_h:'Perguntas',faq:[['É grátis?','Sim. O You Got a Note é grátis e não precisa de conta.'],['Onde minha mensagem fica guardada?','Em lugar nenhum do nosso lado. Suas palavras e sua mensagem vão dentro do próprio link, então só quem tem o link consegue abrir o recado.'],['Posso enviar pelo Instagram, Telegram ou e-mail?','Sim. Copie o link e cole em qualquer conversa, ou use os botões de compartilhar quando o recado estiver pronto.'],['Funciona no celular?','Sim, foi feito para o celular. Deslize o dedo sobre as letras para achar cada palavra.']],
+privacy:'Privacidade',foot:'Grátis. Seus recados só existem nos links que você compartilha.'},
+it:{own_short:'Crea il tuo',share_more:'Altri modi per inviare',share_native:'Condividi…',email:'E-mail',sms:'SMS',gif_more:'✨ Aggiungi un’altra GIF',gif_count:'{a} di {max} GIF · toccane una per rimuoverla',gif_max:'Il massimo è {max} GIF. Tocca una GIF scelta per rimuoverla.',gif_done:'Fatto',
+how_h:'Come funziona',how:[['Scrivi le parole','Aggiungi fino a sei parole che formano il tuo segreto, come TI AMO TANTO.'],['Aggiungi la sorpresa','Scrivi il messaggio che vedranno alla fine e, se vuoi, aggiungi GIF o un link.'],['Invia il link','Condividilo su WhatsApp o dove vuoi. Trovano le parole e appare il tuo messaggio.']],
+ideas_h:'Idee per iniziare',ideas_p:'Toccane una per riempire il crucipuzzle, poi personalizzala.',use:'Usa questa →',
+ideas:[['Proposta di matrimonio',['VUOI','SPOSARMI'],'Vuoi sposarmi? 💍',1],['Sorpresa di compleanno',['BUON','COMPLEANNO','TORTA','FESTA'],'Buon compleanno! Stasera offro io 🎂',2],['Arriva un bebè',['ARRIVA','UN','BEBÈ'],'Aspettiamo un bambino! 👶',4],['Save the date',['CI','SPOSIAMO'],'Ci sposiamo! L’invito sta arrivando 💌',3],['Invito a una festa',['SEI','INVITATO'],'Festa da noi, sabato alle 20 🎉',2],['Mi manchi',['MI','MANCHI','TANTO'],'Non vedo l’ora di rivederti ❤️',0]],
+faq_h:'Domande',faq:[['È gratis?','Sì. You Got a Note è gratuito e non serve un account.'],['Dove viene salvato il mio messaggio?','Da nessuna parte da noi. Le tue parole e il messaggio sono dentro il link stesso, quindi solo chi ha il link può aprirlo.'],['Posso inviarlo su Instagram, Telegram o per e-mail?','Sì. Copia il link e incollalo in qualsiasi chat, oppure usa i pulsanti di condivisione quando il messaggio è pronto.'],['Funziona sul telefono?','Sì, è pensato per il telefono. Trascina il dito sulle lettere per trovare ogni parola.']],
+privacy:'Privacy',foot:'Gratuito. I tuoi messaggi esistono solo nei link che condividi.'}
+};
+for(const k in L2)Object.assign(L[k],L2[k]);
 let lang='en';
 const T=(k,v={},lg=lang)=>{let s=(L[lg]||L.en)[k];if(s==null)s=L.en[k];return typeof s==='string'?s.replace(/\{(\w+)\}/g,(_,x)=>v[x]??''):s};
 function detectLang(){
@@ -358,7 +467,12 @@ function applyLang(){
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=T(el.dataset.t,{d:T('head_def')}));
   document.querySelectorAll('[data-tp]').forEach(el=>el.placeholder=T(el.dataset.tp));
   $('#s1p').innerHTML=esc(T('s1_p',{ex:'\u0000'})).replace('\u0000','<b>'+esc(T('ex'))+'</b>');
-  drawPickers();drawIntros();renumber();changed();
+  drawPickers();drawIntros();drawInfo();renumber();gifUI();changed();
+}
+function drawInfo(){
+  $('#how').innerHTML=T('how').map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('');
+  $('#ideas').innerHTML=T('ideas').map((x,i)=>`<button type="button" class="idea" data-i="${i}"><b>${esc(x[0])}</b><span class="w">${esc(x[1].join(' · '))}</span><span class="m">${esc(x[2])}</span><span class="u">${esc(T('use'))}</span></button>`).join('');
+  $('#faq').innerHTML=T('faq').map(x=>`<details><summary>${esc(x[0])}</summary><p>${esc(x[1])}</p></details>`).join('');
 }
 
 /* ---------- game ---------- */
@@ -473,9 +587,9 @@ function reveal(d){
   $('#again').textContent=t('again_p');$('#own').textContent=t('own');
   const u=safeUrl(d.l||''),a=$('#doneLink');
   a.hidden=!u;if(u){a.href=u;a.textContent=d.ll||t('openbtn')}
-  const gi=$('#doneGif'),gv=$('#gvia'),gid=gifId(d.g);
-  gi.hidden=gv.hidden=!gid;
-  if(gid){gi.onerror=()=>{gi.onerror=null;gi.src=gifUrl(gid,1)};gi.src=gifUrl(gid)}
+  const gb=$('#doneGifs'),gv=$('#gvia'),gs=gifsOf(d);
+  gb.hidden=gv.hidden=!gs.length;gb.className=gs.length>1?'multi n'+gs.length:'';gb.innerHTML='';
+  gs.forEach(id=>{const im=new Image();im.alt='GIF';im.onerror=()=>{im.onerror=null;im.src=gifUrl(id,1)};im.src=gifUrl(id);gb.append(im)});
   $('#done').hidden=false;confetti(th(d).col);
 }
 $('#again').addEventListener('click',()=>$('#done').hidden=true);
@@ -527,7 +641,7 @@ function checkRows(){
     if(m){const p=document.createElement('p');p.className='werr';p.textContent=m;r.after(p)}
   });
 }
-function data(){return{i:F('intro').value.trim(),f:F('from').value.trim(),t:F('title').value.trim(),w:cleanWords(rawWords()),m:F('msg').value.trim(),l:safeUrl(F('link').value.trim()),ll:F('linkLabel').value.trim(),th:theme,dl:diff,lg:lang,s:seed,v:2,...(gifSel?{g:gifSel}:{})}}
+function data(){return{i:F('intro').value.trim(),f:F('from').value.trim(),t:F('title').value.trim(),w:cleanWords(rawWords()),m:F('msg').value.trim(),l:safeUrl(F('link').value.trim()),ll:F('linkLabel').value.trim(),th:theme,dl:diff,lg:lang,s:seed,v:2,...(gifs.length?{g:gifs.slice()}:{})}}
 function emptyPreview(){
   const N=6;
   $('#pv').innerHTML=`<div class="pz empty"><h2>${esc(F('title').value.trim()||T('head_def'))}</h2><div style="position:relative"><div class="grid" style="--n:${N}">${'<div>A</div>'.repeat(N*N)}</div><p class="ov">${esc(T('empty_ov'))}</p></div></div>`;
@@ -544,24 +658,44 @@ let tm;function changed(){
 }
 function resetForm(){
   $('#form').reset();$('#wl').innerHTML='';for(let i=0;i<3;i++)addRow();
-  seed=Math.random()*1e9|0;gifSel='';$('#gifSel').hidden=true;$('#gifPick').hidden=true;$('#gifGo').hidden=false;$('#gifGrid').innerHTML='';$('#more').open=false;setTheme(0);setDiff(1);changed();
+  seed=Math.random()*1e9|0;gifs=[];$('#gifPick').hidden=true;$('#gifGrid').innerHTML='';gifUI();$('#more').open=false;setTheme(0);setDiff(1);changed();
 }
 $('#form').addEventListener('input',e=>{if(e.target.id!=='gifQ')changed()});
 $('#lang').addEventListener('change',e=>{lang=e.target.value;try{localStorage.setItem('ygan-lang',lang)}catch(_){}applyLang()});
 $('#shuffle').addEventListener('click',()=>{seed=Math.random()*1e9|0;changed()});
+$('#ideas').addEventListener('click',e=>{
+  const b=e.target.closest('.idea');if(!b)return;const x=T('ideas')[+b.dataset.i];
+  $('#wl').innerHTML='';x[1].forEach(w=>addRow(w));if(x[1].length<3)addRow();
+  F('msg').value=x[2];setTheme(x[3]);seed=Math.random()*1e9|0;changed();
+  $('#form').scrollIntoView({behavior:'smooth',block:'start'});
+});
 $('#again2').addEventListener('click',()=>{resetForm();scrollTo({top:0,behavior:'smooth'});$('#wl input').focus()});
 $('#form').addEventListener('submit',e=>{
   e.preventDefault();const d=data();
   if(!d.w.length)return;
-  const url=location.href.split('#')[0]+'#p'+enc(d);
+  /* /es/, /de/ … pages carry the link preview (title, text, picture) in the creator's language */
+  const base=/^https?:$/.test(location.protocol)?location.origin+'/'+(lang==='en'?'':lang+'/'):location.href.split('#')[0];
+  const url=base+'#p'+enc(d);
   F('shareUrl').value=url;
+  const head=d.i||T('wa_text'),eu=encodeURIComponent;
+  $('#shTg').href=`https://t.me/share/url?url=${eu(url)}&text=${eu(head)}`;
+  $('#shFb').href=`https://www.facebook.com/sharer/sharer.php?u=${eu(url)}`;
+  $('#shX').href=`https://x.com/intent/post?text=${eu(head)}&url=${eu(url)}`;
+  $('#shMs').href=`fb-messenger://share/?link=${eu(url)}`;
+  $('#shMail').href=`mailto:?subject=${eu(T('wa_text'))}&body=${eu(head+'\n'+url)}`;
+  $('#shSms').href=`sms:?&body=${eu(head+' '+url)}`;
+  shareUrl=url;
   /* the intro becomes the text people see first in WhatsApp (and when the message is copied) */
   shareText=(d.i?d.i:T('wa_text'))+'\n'+url;
   $('#wa').href='https://wa.me/?text='+encodeURIComponent(shareText);
   copyLabel=d.i?T('copymsg'):T('copy');$('#copy').textContent=copyLabel;
   $('#out').hidden=false;$('#out').scrollIntoView({behavior:'smooth',block:'nearest'});
 });
-let shareText='',copyLabel='';
+let shareText='',copyLabel='',shareUrl='';
+const MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+document.querySelectorAll('.mob').forEach(x=>x.hidden=!MOBILE);
+$('#nshare').hidden=!navigator.share;
+$('#nshare').addEventListener('click',async()=>{const t=shareText.split('\n')[0];try{await navigator.share({title:T('wa_text'),text:t,url:shareUrl})}catch(_){}});
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareText||F('shareUrl').value);$('#copy').textContent=T('copied')}catch(_){F('shareUrl').select();$('#copy').textContent=T('selcopy')}setTimeout(()=>$('#copy').textContent=copyLabel||T('copy'),1600)});
 $('#open').addEventListener('click',()=>{location.hash=F('shareUrl').value.split('#')[1]});
 
@@ -583,7 +717,10 @@ const INTENTS=[
  [/love|liebe|amor|amour|amore|quiero|ti amo|t'aime|te amo/i,'i love you']
 ];
 const THEME_Q=['surprise','love','celebrate','wedding','happy'];
-let gifSel='';const gifCache=new Map();
+const MAXG=4;
+let gifs=[];const gifCache=new Map();
+/* old links stored one GIF id as a string; new ones store a list */
+const gifsOf=d=>(Array.isArray(d.g)?d.g:[d.g]).map(gifId).filter(Boolean).slice(0,MAXG);
 function gifIdeas(){
   const ws=cleanWords(rawWords()).map(w=>w.toLowerCase()),msg=F('msg').value.trim(),txt=[...ws,msg].join(' ');
   const out=[];
@@ -594,34 +731,66 @@ function gifIdeas(){
   return [...new Set(out.map(x=>x.trim()).filter(Boolean))].slice(0,5);
 }
 function drawIdeas(){$('#gifIdeas').innerHTML=gifIdeas().map(q=>`<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}
-async function gifSearch(q){
-  q=q.trim();if(!q)return;F('gifQ').value=q;
-  const msg=$('#gifMsg'),grid=$('#gifGrid');msg.textContent='…';
+let gq='',gOff=0,gTotal=0,gBusy=false;
+const tile=g=>{const id=gifId(g.id);if(!id)return '';const im=g.images&&(g.images.fixed_width||g.images.fixed_height)||{};const src=im.webp||im.url||gifUrl(id);
+  return `<button type="button" data-id="${id}" aria-pressed="${gifs.includes(id)}"><img src="${esc(src)}" alt="${esc(g.title||'GIF')}" loading="lazy"></button>`};
+async function gifSearch(q,more){
+  q=(q||'').trim();if(!q||gBusy)return;
+  const msg=$('#gifMsg'),grid=$('#gifGrid');
+  if(!more){F('gifQ').value=q;gq=q;gOff=0;gTotal=0;grid.innerHTML='';grid.scrollTop=0}
+  else if(gOff>=gTotal||gOff>=480)return;
+  const key=q+'|'+gOff;gBusy=true;msg.textContent='…';
   try{
-    let data=gifCache.get(q);
-    if(!data){
-      const r=await fetch(`https://api.giphy.com/v1/gifs/search?api_key=${GIPHY_KEY}&q=${encodeURIComponent(q)}&limit=12&rating=g&lang=${lang}`);
+    let res=gifCache.get(key);
+    if(!res){
+      const r=await fetch(`https://api.giphy.com/v1/gifs/search?api_key=${GIPHY_KEY}&q=${encodeURIComponent(q)}&limit=24&offset=${gOff}&rating=g&lang=${lang}`);
       if(r.status===429){msg.textContent=T('gif_busy');return}
       if(!r.ok)throw 0;
-      data=(await r.json()).data||[];gifCache.set(q,data);
+      const j=await r.json();res={data:j.data||[],total:(j.pagination&&j.pagination.total_count)||0};gifCache.set(key,res);
     }
-    msg.textContent=data.length?'':T('gif_none');
-    grid.innerHTML=data.map(g=>{const id=gifId(g.id);if(!id)return '';const im=g.images&&(g.images.fixed_height_small||g.images.fixed_height)||{};const src=im.webp||im.url||gifUrl(id);
-      return `<button type="button" data-id="${id}" aria-pressed="${id===gifSel}"><img src="${esc(src)}" alt="${esc(g.title||'GIF')}" loading="lazy"></button>`}).join('');
+    if(q!==gq)return;
+    gTotal=res.total;gOff+=res.data.length;if(!res.data.length)gTotal=gOff;
+    msg.textContent=gOff?'':T('gif_none');
+    grid.insertAdjacentHTML('beforeend',res.data.map(tile).join(''));
   }catch(_){msg.textContent=T('gif_err')}
+  finally{gBusy=false}
 }
-function setGif(id){
-  gifSel=gifId(id);$('#gifSel').hidden=!gifSel;
-  if(gifSel)$('#gifSelImg').src=gifUrl(gifSel);
-  $('#gifGrid').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===gifSel));
-  changed();
+/* load more as you scroll near the bottom of the GIF grid */
+$('#gifGrid').addEventListener('scroll',e=>{const g=e.target;if(g.scrollTop+g.clientHeight>g.scrollHeight-200)gifSearch(gq,true)});
+function gifUI(){
+  $('#gifSel').hidden=!gifs.length;
+  $('#gifSel').innerHTML=gifs.map(id=>`<button type="button" data-id="${id}" aria-label="${esc(T('gif_rm'))}"><img src="${gifUrl(id)}" alt="GIF"><span aria-hidden="true">×</span></button>`).join('');
+  $('#gifCount').hidden=!gifs.length;$('#gifCount').textContent=T('gif_count',{a:gifs.length,max:MAXG});
+  $('#gifGo').textContent=gifs.length?T('gif_more'):T('gif_go');
+  $('#gifGo').hidden=!$('#gifPick').hidden||gifs.length>=MAXG;
+  $('#gifGrid').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',gifs.includes(b.dataset.id)));
 }
-$('#gifGo').addEventListener('click',()=>{$('#gifPick').hidden=false;$('#gifGo').hidden=true;drawIdeas();const q=gifIdeas()[0];if(q)gifSearch(q);else F('gifQ').focus()});
+function toggleGif(id){
+  id=gifId(id);if(!id)return;
+  if(gifs.includes(id))gifs=gifs.filter(x=>x!==id);
+  else if(gifs.length>=MAXG){$('#gifMsg').textContent=T('gif_max',{max:MAXG});return}
+  else gifs.push(id);
+  $('#gifMsg').textContent='';gifUI();changed();
+}
+$('#gifGo').addEventListener('click',()=>{$('#gifPick').hidden=false;gifUI();drawIdeas();if(!$('#gifGrid').children.length){const q=gifIdeas()[0];if(q)gifSearch(q);else F('gifQ').focus()}});
+$('#gifDone').addEventListener('click',()=>{$('#gifPick').hidden=true;gifUI()});
 $('#gifIdeas').addEventListener('click',e=>{const b=e.target.closest('button');if(b)gifSearch(b.dataset.q)});
 $('#gifS').addEventListener('click',()=>gifSearch(F('gifQ').value));
 F('gifQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();gifSearch(F('gifQ').value)}});
-$('#gifGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setGif(b.dataset.id===gifSel?'':b.dataset.id)});
-$('#gifRm').addEventListener('click',()=>setGif(''));
+$('#gifGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(b)toggleGif(b.dataset.id)});
+$('#gifSel').addEventListener('click',e=>{const b=e.target.closest('button');if(b)toggleGif(b.dataset.id)});
+
+/* ---------- ads & visitor counts (only switch on once CFG is filled in) ---------- */
+function loadScript(src,attrs={}){const x=document.createElement('script');x.async=true;x.src=src;for(const k in attrs)x.setAttribute(k,attrs[k]);document.head.append(x)}
+if(CFG.adClient)loadScript('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(CFG.adClient),{crossorigin:'anonymous'});
+const adDone=new Set();
+function showAd(boxId,slot){
+  if(!CFG.adClient||!slot||adDone.has(boxId))return;adDone.add(boxId);
+  $('#'+boxId).innerHTML=`<ins class="adsbygoogle" style="display:block" data-ad-client="${esc(CFG.adClient)}" data-ad-slot="${esc(slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+  try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(_){}
+}
+/* GoatCounter counts the page path only; the #p… part holding the message is never sent */
+if(CFG.goatcounter)loadScript('//gc.zgo.at/count.js',{'data-goatcounter':`https://${CFG.goatcounter}.goatcounter.com/count`});
 
 /* ---------- routing ---------- */
 const goHome=e=>{e.preventDefault();$('#done').hidden=true;history.replaceState(null,'',location.pathname+location.search);resetForm();route();scrollTo(0,0)};
@@ -632,12 +801,13 @@ function route(){
     try{
       const d=dec(h.slice(2));
       document.body.className='t-'+th(d).id;document.documentElement.lang=L[d.lg]?d.lg:lang;
-      $('#mkTop').hidden=true;$('#make').hidden=true;$('#play').hidden=false;
+      $('#mkTop').hidden=true;$('#make').hidden=true;$('#info').hidden=true;$('#play').hidden=false;
+      $('#mkOwn span').textContent=T('own_short',{},L[d.lg]?d.lg:lang);showAd('adPlay',CFG.adSlotPlay);
       mount($('#board'),d,()=>reveal(d));scrollTo(0,0);return;
     }catch(_){}
   }
   document.body.className='t-midnight';document.documentElement.lang=lang;
-  $('#mkTop').hidden=false;$('#play').hidden=true;$('#make').hidden=false;
+  $('#mkTop').hidden=false;$('#play').hidden=true;$('#make').hidden=false;$('#info').hidden=false;showAd('adCreate',CFG.adSlotCreate);
 }
 addEventListener('hashchange',route);
 lang=detectLang();
