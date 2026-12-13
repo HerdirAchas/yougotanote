@@ -1,0 +1,9 @@
+{
+  "name": "yougotanote",
+  "private": true,
+  "type": "module",
+  "description": "You Got a Note. The site itself is plain HTML; this file only lists what the photo functions need.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

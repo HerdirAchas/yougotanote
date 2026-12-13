@@ -1,0 +1,29 @@
+# The site is plain HTML in this folder. Only the photo upload (netlify/functions) needs Netlify's help.
+[build]
+  publish = "."
+  command = "echo 'Nothing to build'"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+
+# Keep the server code and settings files from being opened as web pages.
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true

@@ -58,6 +58,7 @@ button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 20p
 .intro p{color:var(--dim);margin:0 0 6px;max-width:46ch}
 .step{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
 .step h3{display:flex;gap:10px;align-items:center;font:600 19px/1.2 Fredoka,sans-serif;margin:0 0 4px}
+.step h3 .o{font:400 14px "DM Sans",sans-serif;color:var(--dim)}
 .step h3 i{flex:none;width:28px;height:28px;border-radius:50%;background:#ff4f6d;color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px}
 .step.done h3 i{background:var(--sel);color:#10213f}
 .help{color:var(--dim);font-size:14px;margin:0 0 12px}
@@ -117,7 +118,20 @@ textarea{resize:vertical;min-height:84px}
 .ichips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
 .ichips button{background:var(--bg);color:var(--ink);border:1px solid var(--line);min-height:36px;padding:0 12px;font-weight:500;font-size:14px}
 .ichips button:hover{border-color:var(--sel)}
-.gifBox{margin-top:14px}
+.phBox{margin-top:4px}
+.phGo{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;font-weight:700;cursor:pointer}
+.phGo.busy{opacity:.6;pointer-events:none}
+#phSel{margin:0 0 8px}
+#phSel button{position:relative;padding:0;width:120px;height:120px;border-radius:14px;overflow:hidden;background:var(--bg);border:2px solid var(--sel);min-height:0}
+#phSel img{width:100%;height:100%;object-fit:cover;display:block}
+#phSel button span{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;background:#000b;color:#fff;font-size:17px;line-height:25px;text-align:center;font-weight:400}
+.gifBox{margin-top:12px}
+#s5d>summary{list-style:none;cursor:pointer;position:relative;padding-right:34px}
+#s5d>summary::-webkit-details-marker{display:none}
+#s5d>summary::after{content:"";position:absolute;right:6px;top:8px;width:10px;height:10px;border-right:2.5px solid var(--sel);border-bottom:2.5px solid var(--sel);transform:rotate(45deg);transition:transform .2s}
+#s5d[open]>summary::after{transform:rotate(-135deg);top:13px}
+#s5d>summary .help{margin-bottom:0}
+#s5d[open]>summary .help{margin-bottom:12px}
 #gifSel{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
 #gifSel button{position:relative;padding:0;width:84px;height:84px;border-radius:12px;overflow:hidden;background:var(--bg);border:2px solid var(--sel);min-height:0}
 #gifSel img{width:100%;height:100%;object-fit:cover;display:block}
@@ -127,14 +141,17 @@ textarea{resize:vertical;min-height:84px}
 .gsearch button{background:var(--sel);color:#10213f}
 .gideas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .gideas button{background:var(--bg);color:var(--ink);border:1px solid var(--line);min-height:36px;padding:0 12px;font-weight:500;font-size:14px}
-.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:min(62vh,540px);overflow-y:auto;overscroll-behavior:contain;border-radius:12px;padding-right:2px}
+/* the panel scrolls; the grid inside it keeps its natural height (iPhone Safari squashed tiles when the grid itself scrolled) */
+.gscroll{max-height:min(62vh,540px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:12px}
+.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
 @media(max-width:480px){.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.ggrid button{position:relative;padding:0;border-radius:12px;overflow:hidden;background:var(--bg);aspect-ratio:1;border:3px solid transparent;min-height:0}
+.ggrid button{position:relative;display:block;width:100%;height:0;padding:calc(100% - 6px) 0 0;border-radius:12px;overflow:hidden;background:var(--bg);border:3px solid transparent;min-height:0}
+.ggrid button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ggrid button[aria-pressed=true]{border-color:var(--sel)}
 .ggrid button[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:var(--sel);color:#10213f;font-weight:700;line-height:28px}
 .gfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
 .gfoot button{background:var(--sel);color:#10213f;min-height:40px}
-.ggrid img{width:100%;height:100%;object-fit:cover;display:block}
+
 .gmsg{font-size:14px;color:var(--dim);margin:8px 0 0}.gmsg:empty{display:none}
 .gattr{font-size:11px;color:var(--dim);margin:0;letter-spacing:.04em}
 .more{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
@@ -169,9 +186,14 @@ textarea{resize:vertical;min-height:84px}
     </section>
 
     <section class="step done" id="s4">
-      <h3><i>4</i><span data-t="s4_h"></span></h3>
-      <label class="lab" for="msg"><span data-t="msg_l"></span> <span class="o" data-t="opt"></span></label>
-      <textarea id="msg" maxlength="400" data-tp="msg_ph"></textarea>
+      <h3><i>4</i><span data-t="s4_h"></span> <span class="o" data-t="opt"></span></h3>
+      <p class="help" data-t="s4_p2"></p>
+      <div class="phBox">
+        <div id="phSel" hidden></div>
+        <label class="add phGo" id="phGo"><input type="file" id="phFile" accept="image/*" hidden><span data-t="ph_go"></span></label>
+        <p class="gmsg" id="phMsg"></p>
+        <p class="hint2" data-t="ph_note"></p>
+      </div>
       <div class="gifBox">
         <div id="gifSel" hidden></div>
         <p class="gcount" id="gifCount" hidden></p>
@@ -179,18 +201,28 @@ textarea{resize:vertical;min-height:84px}
         <div id="gifPick" hidden>
           <div class="gsearch"><input type="text" id="gifQ" data-tp="gif_ph" aria-label="GIF"><button type="button" id="gifS" data-t="gif_s"></button></div>
           <div id="gifIdeas" class="gideas"></div>
-          <div id="gifGrid" class="ggrid"></div>
+          <div class="gscroll" id="gifScroll"><div id="gifGrid" class="ggrid"></div></div>
           <p class="gmsg" id="gifMsg"></p>
           <div class="gfoot"><p class="gattr">Powered by GIPHY</p><button type="button" id="gifDone" data-t="gif_done"></button></div>
         </div>
       </div>
-      <details class="more" id="more"><summary data-t="more"></summary>
+    </section>
+
+    <section class="step done" id="s5">
+      <details id="s5d"><summary><h3><i>5</i><span data-t="s5_h"></span> <span class="o" data-t="opt"></span></h3>
+      <p class="help" data-t="s5_p"></p></summary>
+      <label class="lab" for="msg" data-t="msg_l"></label>
+      <p class="hint2" data-t="msg_h"></p>
+      <textarea id="msg" maxlength="400" data-tp="msg_ph"></textarea>
       <label class="lab" for="link" data-t="link_l"></label>
+      <p class="hint2" data-t="link_h"></p>
       <input type="url" id="link" data-tp="link_ph">
       <div id="btnRow" hidden><label class="lab" for="linkLabel" data-t="btn_l"></label><input type="text" id="linkLabel" maxlength="30" data-tp="btn_ph"></div>
       <label class="lab" for="from" data-t="sign_l"></label>
+      <p class="hint2" data-t="sign_h"></p>
       <input type="text" id="from" maxlength="30" data-tp="sign_ph">
       <label class="lab" for="title" data-t="head_l"></label>
+      <p class="hint2" data-t="head_h"></p>
       <input type="text" id="title" maxlength="50" data-tp="head_def">
       </details>
     </section>
@@ -294,6 +326,7 @@ footer.foot a{color:var(--ink)}
 #done .by{margin:12px 0 0;opacity:.7}
 .dintro{margin:0 0 6px;font-size:17px;opacity:.8;overflow-wrap:anywhere}
 #doneGifs{display:grid;gap:6px;margin:0 auto 6px}
+#doneGifs .gone{grid-column:1/-1;font-size:13px;opacity:.7;margin:0}
 #doneGifs img{display:block;width:100%;max-height:230px;object-fit:contain;border-radius:14px}
 #doneGifs.multi{grid-template-columns:1fr 1fr}
 #doneGifs.multi img{height:140px;max-height:none;object-fit:cover}
@@ -455,6 +488,27 @@ faq_h:'Domande',faq:[['È gratis?','Sì. You Got a Note è gratuito e non serve 
 privacy:'Privacy',foot:'Gratuito. I tuoi messaggi esistono solo nei link che condividi.'}
 };
 for(const k in L2)Object.assign(L[k],L2[k]);
+/* steps 4 and 5, more opening lines (Dec 2026) */
+const L3={
+en:{s4_h:"Add a GIF or photo",s4_p2:"It pops up together with your message at the end.",s5_h:"Extras",s5_p:"Your message, a link, your name and a title. All optional.",intros:["Just wanted to let you know…", "I have a question for you…", "Really needed to tell you…", "Big news! Solve this to find out 🎉", "Can you find my secret? 👀", "Only true friends can solve this 😏", "First to solve it, comment below 👇"]},
+es:{s4_h:"Añade un GIF o una foto",s4_p2:"Aparece junto a tu mensaje al final.",s5_h:"Extras",s5_p:"Tu mensaje, un enlace, tu nombre y un título. Todo opcional.",intros:["Solo quería decirte…", "Tengo una pregunta para ti…", "Necesitaba contarte algo…", "¡Gran noticia! Resuelve esto para descubrirla 🎉", "¿Puedes encontrar mi secreto? 👀", "Solo los verdaderos amigos pueden resolverlo 😏", "El primero en resolverlo, que comente 👇"]},
+de:{s4_h:"GIF oder Foto hinzufügen",s4_p2:"Erscheint am Ende zusammen mit deiner Nachricht.",s5_h:"Extras",s5_p:"Deine Nachricht, ein Link, dein Name und ein Titel. Alles optional.",intros:["Ich wollte dir nur sagen…", "Ich hab eine Frage an dich…", "Ich musste dir unbedingt sagen…", "Große Neuigkeiten! Lös das Rätsel und finde es heraus 🎉", "Findest du mein Geheimnis? 👀", "Nur echte Freunde lösen das 😏", "Wer’s zuerst löst, kommentiert hier 👇"]},
+fr:{s4_h:"Ajoute un GIF ou une photo",s4_p2:"Ça apparaît avec ton message à la fin.",s5_h:"Extras",s5_p:"Ton message, un lien, ton prénom et un titre. Tout est facultatif.",intros:["Je voulais juste te dire…", "J’ai une question pour toi…", "Il fallait vraiment que je te dise…", "Grande nouvelle ! Résous ça pour la découvrir 🎉", "Tu trouves mon secret ? 👀", "Seuls les vrais amis peuvent le résoudre 😏", "Le premier qui trouve, commente ici 👇"]},
+pt:{s4_h:"Adicione um GIF ou uma foto",s4_p2:"Aparece junto com a sua mensagem no final.",s5_h:"Extras",s5_p:"Sua mensagem, um link, seu nome e um título. Tudo opcional.",intros:["Só queria te dizer…", "Tenho uma pergunta pra você…", "Precisava muito te contar…", "Grande novidade! Resolva para descobrir 🎉", "Consegue achar meu segredo? 👀", "Só amigos de verdade conseguem resolver 😏", "Quem resolver primeiro, comenta aqui 👇"]},
+it:{s4_h:"Aggiungi una GIF o una foto",s4_p2:"Appare insieme al tuo messaggio alla fine.",s5_h:"Extra",s5_p:"Il tuo messaggio, un link, il tuo nome e un titolo. Tutto facoltativo.",intros:["Volevo solo dirti…", "Ho una domanda per te…", "Dovevo proprio dirti…", "Grande notizia! Risolvilo per scoprirla 🎉", "Riesci a trovare il mio segreto? 👀", "Solo i veri amici possono risolverlo 😏", "Il primo che lo risolve commenti qui 👇"]}
+};
+for(const k in L3)Object.assign(L[k],L3[k]);
+const PHX={"en": " Photos are the one exception: they’re kept on our server for 7 days, then deleted.", "es": " La única excepción son las fotos: se guardan en nuestro servidor 7 días y luego se borran.", "de": " Einzige Ausnahme sind Fotos: Sie liegen 7 Tage auf unserem Server und werden dann gelöscht.", "fr": " Seule exception : les photos, gardées 7 jours sur notre serveur puis supprimées.", "pt": " A única exceção são as fotos: ficam no nosso servidor por 7 dias e depois são apagadas.", "it": " L’unica eccezione sono le foto: restano sul nostro server per 7 giorni, poi vengono eliminate."};
+/* photo upload (Dec 2026) */
+const L4={
+en:{ph_go:"📷 Upload a photo",ph_busy:"Uploading your photo…",ph_err:"Couldn’t upload the photo. Please try again.",ph_rm:"Remove photo",ph_note:"Photos are made smaller and deleted after 7 days.",ph_gone:"This photo has expired (photos are kept for 7 days).",ph_bad:"Please choose a photo (JPG, PNG…)."},
+es:{ph_go:"📷 Subir una foto",ph_busy:"Subiendo tu foto…",ph_err:"No se pudo subir la foto. Inténtalo de nuevo.",ph_rm:"Quitar foto",ph_note:"Las fotos se reducen y se borran a los 7 días.",ph_gone:"Esta foto ya caducó (las fotos se guardan 7 días).",ph_bad:"Elige una foto (JPG, PNG…)."},
+de:{ph_go:"📷 Foto hochladen",ph_busy:"Dein Foto wird hochgeladen…",ph_err:"Das Foto konnte nicht hochgeladen werden. Bitte versuch es nochmal.",ph_rm:"Foto entfernen",ph_note:"Fotos werden verkleinert und nach 7 Tagen gelöscht.",ph_gone:"Dieses Foto ist abgelaufen (Fotos bleiben 7 Tage).",ph_bad:"Bitte wähl ein Foto aus (JPG, PNG…)."},
+fr:{ph_go:"📷 Ajouter une photo",ph_busy:"Envoi de ta photo…",ph_err:"Impossible d’envoyer la photo. Réessaie.",ph_rm:"Retirer la photo",ph_note:"Les photos sont réduites et supprimées après 7 jours.",ph_gone:"Cette photo a expiré (les photos sont gardées 7 jours).",ph_bad:"Choisis une photo (JPG, PNG…)."},
+pt:{ph_go:"📷 Enviar uma foto",ph_busy:"Enviando sua foto…",ph_err:"Não foi possível enviar a foto. Tente de novo.",ph_rm:"Remover foto",ph_note:"As fotos são reduzidas e apagadas depois de 7 dias.",ph_gone:"Esta foto expirou (as fotos ficam guardadas por 7 dias).",ph_bad:"Escolha uma foto (JPG, PNG…)."},
+it:{ph_go:"📷 Carica una foto",ph_busy:"Caricamento della foto…",ph_err:"Impossibile caricare la foto. Riprova.",ph_rm:"Rimuovi foto",ph_note:"Le foto vengono ridotte ed eliminate dopo 7 giorni.",ph_gone:"Questa foto è scaduta (le foto restano 7 giorni).",ph_bad:"Scegli una foto (JPG, PNG…)."}
+};
+for(const k in L4){Object.assign(L[k],L4[k]);L[k].faq=L[k].faq.map((q,i)=>i===1?[q[0],q[1]+PHX[k]]:q)}
 let lang='en';
 const T=(k,v={},lg=lang)=>{let s=(L[lg]||L.en)[k];if(s==null)s=L.en[k];return typeof s==='string'?s.replace(/\{(\w+)\}/g,(_,x)=>v[x]??''):s};
 function detectLang(){
@@ -600,8 +654,9 @@ function reveal(d){
   $('#again').textContent=t('again_p');$('#own').textContent=t('own');
   const u=safeUrl(d.l||''),a=$('#doneLink');
   a.hidden=!u;if(u){a.href=u;a.textContent=d.ll||t('openbtn')}
-  const gb=$('#doneGifs'),gv=$('#gvia'),gs=gifsOf(d);
-  gb.hidden=gv.hidden=!gs.length;gb.className=gs.length>1?'multi n'+gs.length:'';gb.innerHTML='';
+  const gb=$('#doneGifs'),gv=$('#gvia'),gs=gifsOf(d),ph=photoId(d.p),n=gs.length+(ph?1:0);
+  gb.hidden=!n;gv.hidden=!gs.length;gb.className=n>1?'multi n'+n:'';gb.innerHTML='';
+  if(ph){const im=new Image();im.alt='';im.onerror=()=>{const p=document.createElement('p');p.className='gone';p.textContent=t('ph_gone');im.replaceWith(p);if(gs.length===1)gb.className=''};im.src=photoUrl(ph);gb.append(im)}
   gs.forEach(id=>{const im=new Image();im.alt='GIF';im.onerror=()=>{im.onerror=null;im.src=gifUrl(id,1)};im.src=gifUrl(id);gb.append(im)});
   $('#done').hidden=false;confetti(th(d).col);
 }
@@ -654,7 +709,7 @@ function checkRows(){
     if(m){const p=document.createElement('p');p.className='werr';p.textContent=m;r.after(p)}
   });
 }
-function data(){return{i:F('intro').value.trim(),f:F('from').value.trim(),t:F('title').value.trim(),w:cleanWords(rawWords()),m:F('msg').value.trim(),l:safeUrl(F('link').value.trim()),ll:F('linkLabel').value.trim(),th:theme,dl:diff,lg:lang,s:seed,v:2,...(gifs.length?{g:gifs.slice()}:{})}}
+function data(){return{i:F('intro').value.trim(),f:F('from').value.trim(),t:F('title').value.trim(),w:cleanWords(rawWords()),m:F('msg').value.trim(),l:safeUrl(F('link').value.trim()),ll:F('linkLabel').value.trim(),th:theme,dl:diff,lg:lang,s:seed,v:2,...(gifs.length?{g:gifs.slice()}:{}),...(photo?{p:photo}:{})}}
 function emptyPreview(){
   const N=6;
   $('#pv').innerHTML=`<div class="pz empty"><h2>${esc(F('title').value.trim()||T('head_def'))}</h2><div style="position:relative"><div class="grid" style="--n:${N}">${'<div>A</div>'.repeat(N*N)}</div><p class="ov">${esc(T('empty_ov'))}</p></div></div>`;
@@ -662,7 +717,7 @@ function emptyPreview(){
 let tm;function changed(){
   $('#out').hidden=true;checkRows();
   const d=data(),okW=d.w.length>0,okM=!!d.m;
-  $('#s1').classList.toggle('done',okW);$('#s4').classList.add('done');
+  $('#s1').classList.toggle('done',okW);
   $('#goBtn').disabled=!okW;
   $('#miss').textContent=okW?'':T('miss_w');
   $('#shuffle').hidden=!okW;
@@ -671,7 +726,7 @@ let tm;function changed(){
 }
 function resetForm(){
   $('#form').reset();$('#wl').innerHTML='';for(let i=0;i<3;i++)addRow();
-  seed=Math.random()*1e9|0;gifs=[];$('#gifPick').hidden=true;$('#gifGrid').innerHTML='';gifUI();$('#more').open=false;setTheme(0);setDiff(0);changed();
+  seed=Math.random()*1e9|0;gifs=[];$('#gifPick').hidden=true;$('#gifGrid').innerHTML='';gifUI();setPhoto('');$('#s5d').open=false;setTheme(0);setDiff(0);changed();
 }
 $('#form').addEventListener('input',e=>{if(e.target.id!=='gifQ')changed()});
 $('#lang').addEventListener('change',e=>{lang=e.target.value;try{localStorage.setItem('ygan-lang',lang)}catch(_){}applyLang()});
@@ -679,7 +734,7 @@ $('#shuffle').addEventListener('click',()=>{seed=Math.random()*1e9|0;changed()})
 $('#ideas').addEventListener('click',e=>{
   const b=e.target.closest('.idea');if(!b)return;const x=T('ideas')[+b.dataset.i];
   $('#wl').innerHTML='';x[1].forEach(w=>addRow(w));if(x[1].length<3)addRow();
-  F('msg').value=x[2];setTheme(x[3]);seed=Math.random()*1e9|0;changed();
+  F('msg').value=x[2];$('#s5d').open=true;setTheme(x[3]);seed=Math.random()*1e9|0;changed();
   $('#form').scrollIntoView({behavior:'smooth',block:'start'});
 });
 $('#again2').addEventListener('click',()=>{resetForm();scrollTo({top:0,behavior:'smooth'});$('#wl input').focus()});
@@ -712,6 +767,45 @@ $('#nshare').addEventListener('click',async()=>{const t=shareText.split('\n')[0]
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareText||F('shareUrl').value);$('#copy').textContent=T('copied')}catch(_){F('shareUrl').select();$('#copy').textContent=T('selcopy')}setTimeout(()=>$('#copy').textContent=copyLabel||T('copy'),1600)});
 $('#open').addEventListener('click',()=>{location.hash=F('shareUrl').value.split('#')[1]});
 
+
+/* ---------- your own photo (stored 7 days by netlify/functions/photo.mjs) ---------- */
+const photoId=x=>typeof x==='string'&&/^[0-9a-z]{6,12}-[A-Za-z0-9_-]{16}$/.test(x)?x:'';
+const photoUrl=id=>'/api/photo/'+id;
+let photo='',photoLocal='';
+function setPhoto(id,local=''){
+  photo=photoId(id);if(photoLocal&&photoLocal!==local)URL.revokeObjectURL(photoLocal);photoLocal=photo?local:'';
+  $('#phSel').hidden=!photo;
+  $('#phSel').innerHTML=photo?`<button type="button" aria-label="${esc(T('ph_rm'))}"><img src="${photoLocal||photoUrl(photo)}" alt=""><span aria-hidden="true">×</span></button>`:'';
+  $('#phGo').hidden=!!photo;changed();
+}
+/* shrink in the browser: longest side 800 px, WebP (or JPEG), aiming for ~100 KB */
+async function shrink(file){
+  let src;try{src=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(_){
+    src=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(file)})}
+  const W=src.width,H=src.height;
+  for(const [max,q] of [[800,.72],[640,.62],[480,.55]]){
+    const k=Math.min(1,max/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);
+    let b=await new Promise(r=>c.toBlob(r,'image/webp',q));
+    if(!b||b.type!=='image/webp')b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));
+    if(b&&b.size<=150*1024)return b;
+    if(max===480)return b;
+  }
+}
+$('#phFile').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  const msg=$('#phMsg'),go=$('#phGo');
+  if(!/^image\//.test(f.type)&&!/\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i.test(f.name)){msg.textContent=T('ph_bad');return}
+  go.classList.add('busy');msg.textContent=T('ph_busy');
+  try{
+    const b=await shrink(f);if(!b)throw 0;
+    const r=await fetch('/api/photo',{method:'POST',headers:{'Content-Type':b.type},body:b});
+    if(!r.ok)throw 0;const j=await r.json();if(!photoId(j.id))throw 0;
+    msg.textContent='';setPhoto(j.id,URL.createObjectURL(b));
+  }catch(_){msg.textContent=T('ph_err')}
+  finally{go.classList.remove('busy')}
+});
+$('#phSel').addEventListener('click',()=>setPhoto(''));
 
 /* ---------- GIFs (GIPHY) ---------- */
 const GIPHY_KEY='38nXaGWiwl97Mg0rxn5mfixpRW8qmH99';
@@ -750,7 +844,7 @@ const tile=g=>{const id=gifId(g.id);if(!id)return '';const im=g.images&&(g.image
 async function gifSearch(q,more){
   q=(q||'').trim();if(!q||gBusy)return;
   const msg=$('#gifMsg'),grid=$('#gifGrid');
-  if(!more){F('gifQ').value=q;gq=q;gOff=0;gTotal=0;grid.innerHTML='';grid.scrollTop=0}
+  if(!more){F('gifQ').value=q;gq=q;gOff=0;gTotal=0;grid.innerHTML='';$('#gifScroll').scrollTop=0}
   else if(gOff>=gTotal||gOff>=480)return;
   const key=q+'|'+gOff;gBusy=true;msg.textContent='…';
   try{
@@ -769,7 +863,7 @@ async function gifSearch(q,more){
   finally{gBusy=false}
 }
 /* load more as you scroll near the bottom of the GIF grid */
-$('#gifGrid').addEventListener('scroll',e=>{const g=e.target;if(g.scrollTop+g.clientHeight>g.scrollHeight-200)gifSearch(gq,true)});
+$('#gifScroll').addEventListener('scroll',e=>{const g=e.target;if(g.scrollTop+g.clientHeight>g.scrollHeight-200)gifSearch(gq,true)});
 function gifUI(){
   $('#gifSel').hidden=!gifs.length;
   $('#gifSel').innerHTML=gifs.map(id=>`<button type="button" data-id="${id}" aria-label="${esc(T('gif_rm'))}"><img src="${gifUrl(id)}" alt="GIF"><span aria-hidden="true">×</span></button>`).join('');
