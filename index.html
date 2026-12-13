@@ -84,8 +84,9 @@ textarea{resize:vertical;min-height:84px}
 .sw{background:var(--bg);color:var(--ink);border:2px solid transparent;border-radius:14px;padding:10px 6px 8px;display:grid;gap:6px;justify-items:center;font-weight:600;font-size:13px;min-height:auto;text-align:center;line-height:1.2}
 .sw[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #ff4f6d}
 .mini{display:flex;gap:3px}.mini i{width:18px;height:18px;border-radius:4px;background:var(--tile);color:var(--txt);font:600 11px/18px Fredoka;font-style:normal;text-align:center}.mini i.a{background:var(--acc);color:#fff}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:5px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:5px}
 .seg button{background:transparent;color:var(--ink);border-radius:12px;padding:6px 8px;line-height:1.2;font-weight:700;font-size:15px}
+@media(max-width:560px){.seg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .seg button small{display:block;font-weight:400;font-size:12px;color:var(--dim);margin-top:2px}
 .seg button[aria-pressed=true]{background:#ff4f6d;color:#fff}.seg button[aria-pressed=true] small{color:#ffe0e6}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer;margin-top:14px}
@@ -339,7 +340,7 @@ en:{intro_h:'Hide a message in a word search.',intro_p:'Four quick steps. Your p
 s1_h:'Your words',s1_p:'Example: {ex}',ex:'WILL · YOU · MARRY · ME',add:'+ Add another word',word:'Word {n}',rm:'Remove word',
 werr_short:'Use at least 2 letters.',werr_long:'That’s {n} letters. Keep it to {max} or fewer, or split it into two words.',
 s2_h:'Pick a look',themes:['Midnight','Love','Party','Wedding','Sunset'],
-s3_h:'How hard should it be?',diff:[['Super easy','Across & down'],['Easy','Plus diagonals'],['A bit tricky','Any direction']],mystery:'Mystery mode: don’t show the word list, only blanks for each letter',
+s3_h:'How hard should it be?',diff:[['Easy','Across & down'],['Medium','Plus diagonals'],['Tricky','Any direction'],['Super easy','Left to right, in order']],mystery:'Mystery mode: don’t show the word list, only blanks for each letter',
 s4_h:'What pops up at the end?',s4_p:'This is the surprise they see once every word is found.',msg_l:'Message',msg_ph:'e.g. Will you marry me?',opt:'(optional)',
 link_l:'Link',link_ph:'https://… (shows a button)',btn_l:'Text on the button',btn_ph:'Open it',sign_l:'From',sign_ph:'Your name',head_l:'Title',head_def:'You got a note',
 link_h:'Adds a button under your message, for example to your invitation, a playlist or a photo.',sign_h:'Shown as “From …” above the puzzle and under your message.',head_h:'If you leave it empty, it says “{d}”.',gif_l:'Add a GIF',gif_h:'Pick a GIF that pops up together with your message.',gif_go:'✨ Add a GIF',gif_ph:'Search GIFs',gif_s:'Search',gif_rm:'Remove GIF',gif_busy:'GIFs are taking a short break. Try again in a little while.',gif_err:'Couldn’t load GIFs right now.',gif_none:'No GIFs found. Try another word.',more:'More: link, name, title',msg_h:'If you leave it empty, your hidden words appear as the message.',intro_l:'Opening line',intro_ph:'Guess what…',intro_hint:'A line they read first: in your WhatsApp message and above the puzzle.',intros:['Just wanted to let you know…','I have a question for you…','Really needed to tell you…'],words_l:'Words to find',peek:'Stuck? Tap a word to peek.',copymsg:'Copy message',pv:'Preview · try it',shuffle:'Shuffle letters',empty_sub:'Your puzzle appears here',empty_ov:'Add a word to start',
@@ -352,7 +353,7 @@ es:{intro_h:'Esconde un mensaje en una sopa de letras.',intro_p:'Cuatro pasos r�
 s1_h:'Tus palabras',s1_p:'Ejemplo: {ex}',ex:'TE · QUIERO · MUCHO',add:'+ Añadir otra palabra',word:'Palabra {n}',rm:'Quitar palabra',
 werr_short:'Usa al menos 2 letras.',werr_long:'Son {n} letras. Usa {max} como máximo o divídela en dos palabras.',
 s2_h:'Elige un estilo',themes:['Medianoche','Amor','Fiesta','Boda','Atardecer'],
-s3_h:'¿Qué tan difícil?',diff:[['Muy fácil','Horizontal y vertical'],['Fácil','Con diagonales'],['Un reto','En cualquier dirección']],mystery:'Modo misterio: no mostrar la lista, solo un hueco por cada letra',
+s3_h:'¿Qué tan difícil?',diff:[['Fácil','Horizontal y vertical'],['Medio','Con diagonales'],['Difícil','En cualquier dirección'],['Muy fácil','De izquierda a derecha, en orden']],mystery:'Modo misterio: no mostrar la lista, solo un hueco por cada letra',
 s4_h:'¿Qué aparece al final?',s4_p:'Es la sorpresa que verán cuando encuentren todas las palabras.',msg_l:'Mensaje',msg_ph:'p. ej. ¿Quieres casarte conmigo?',opt:'(opcional)',
 link_l:'Enlace',link_ph:'https://… (muestra un botón)',btn_l:'Texto del botón',btn_ph:'Ábrelo',sign_l:'De',sign_ph:'Tu nombre',head_l:'Título',head_def:'Tienes una nota',
 link_h:'Añade un botón bajo tu mensaje, por ejemplo a tu invitación, una playlist o una foto.',sign_h:'Aparece como «De …» sobre la sopa de letras y bajo tu mensaje.',head_h:'Si lo dejas vacío, dirá «{d}».',gif_l:'Añade un GIF',gif_h:'Elige un GIF que aparezca junto a tu mensaje.',gif_go:'✨ Añadir un GIF',gif_ph:'Buscar GIFs',gif_s:'Buscar',gif_rm:'Quitar GIF',gif_busy:'Los GIFs están tomando un descanso. Inténtalo de nuevo en un rato.',gif_err:'No se pudieron cargar los GIFs ahora.',gif_none:'No hay GIFs. Prueba con otra palabra.',more:'Más: enlace, nombre, título',msg_h:'Si lo dejas vacío, tus palabras escondidas aparecerán como mensaje.',intro_l:'Frase inicial',intro_ph:'¿Sabes qué…?',intro_hint:'Una frase que leen primero: en tu mensaje de WhatsApp y sobre la sopa de letras.',intros:['Solo quería decirte…','Tengo una pregunta para ti…','Necesitaba contarte algo…'],words_l:'Palabras para encontrar',peek:'¿Atascado? Toca una palabra para verla.',copymsg:'Copiar mensaje',pv:'Vista previa · pruébala',shuffle:'Mezclar letras',empty_sub:'Aquí aparecerá tu sopa de letras',empty_ov:'Añade una palabra para empezar',
@@ -365,7 +366,7 @@ de:{intro_h:'Versteck eine Nachricht in einem Wortsuchrätsel.',intro_p:'Vier sc
 s1_h:'Deine Wörter',s1_p:'Beispiel: {ex}',ex:'ICH · LIEBE · DICH',add:'+ Weiteres Wort hinzufügen',word:'Wort {n}',rm:'Wort entfernen',
 werr_short:'Bitte mindestens 2 Buchstaben.',werr_long:'Das sind {n} Buchstaben. Höchstens {max}, oder teil es in zwei Wörter.',
 s2_h:'Wähle einen Look',themes:['Mitternacht','Liebe','Party','Hochzeit','Abendrot'],
-s3_h:'Wie schwer soll es sein?',diff:[['Ganz leicht','Quer & senkrecht'],['Leicht','Plus diagonal'],['Etwas kniffliger','Alle Richtungen']],mystery:'Geheimmodus: keine Wortliste zeigen, nur Striche für jeden Buchstaben',
+s3_h:'Wie schwer soll es sein?',diff:[['Leicht','Quer & senkrecht'],['Mittel','Plus diagonal'],['Knifflig','Alle Richtungen'],['Ganz leicht','Von links nach rechts, der Reihe nach']],mystery:'Geheimmodus: keine Wortliste zeigen, nur Striche für jeden Buchstaben',
 s4_h:'Was erscheint am Ende?',s4_p:'Das ist die Überraschung, die sie sehen, sobald alle Wörter gefunden sind.',msg_l:'Nachricht',msg_ph:'z. B. Willst du mich heiraten?',opt:'(optional)',
 link_l:'Link',link_ph:'https://… (zeigt einen Button)',btn_l:'Text auf dem Button',btn_ph:'Öffnen',sign_l:'Von',sign_ph:'Dein Name',head_l:'Titel',head_def:'Eine Nachricht für dich',
 link_h:'Fügt unter deiner Nachricht einen Button hinzu, zum Beispiel zu deiner Einladung, einer Playlist oder einem Foto.',sign_h:'Erscheint als „Von …“ über dem Rätsel und unter deiner Nachricht.',head_h:'Wenn du es leer lässt, steht dort „{d}“.',gif_l:'GIF hinzufügen',gif_h:'Wähle ein GIF, das zusammen mit deiner Nachricht erscheint.',gif_go:'✨ GIF hinzufügen',gif_ph:'GIFs suchen',gif_s:'Suchen',gif_rm:'GIF entfernen',gif_busy:'Die GIFs machen gerade eine kurze Pause. Versuch es gleich nochmal.',gif_err:'GIFs konnten gerade nicht geladen werden.',gif_none:'Keine GIFs gefunden. Versuch ein anderes Wort.',more:'Mehr: Link, Name, Titel',msg_h:'Wenn du es leer lässt, erscheinen deine versteckten Wörter als Nachricht.',intro_l:'Einstiegssatz',intro_ph:'Rate mal…',intro_hint:'Ein Satz, den sie zuerst lesen: in deiner WhatsApp-Nachricht und über dem Rätsel.',intros:['Ich wollte dir nur sagen…','Ich hab eine Frage an dich…','Ich musste dir unbedingt sagen…'],words_l:'Gesuchte Wörter',peek:'Hängst du fest? Tipp auf ein Wort.',copymsg:'Nachricht kopieren',pv:'Vorschau · probier’s aus',shuffle:'Buchstaben mischen',empty_sub:'Hier erscheint dein Rätsel',empty_ov:'Füg ein Wort hinzu',
@@ -378,7 +379,7 @@ fr:{intro_h:'Cache un message dans des mots mêlés.',intro_p:'Quatre étapes ra
 s1_h:'Tes mots',s1_p:'Exemple : {ex}',ex:'TU · ME · MANQUES',add:'+ Ajouter un mot',word:'Mot {n}',rm:'Retirer le mot',
 werr_short:'Au moins 2 lettres, s’il te plaît.',werr_long:'Ça fait {n} lettres. {max} au maximum, ou coupe-le en deux mots.',
 s2_h:'Choisis un style',themes:['Minuit','Amour','Fête','Mariage','Crépuscule'],
-s3_h:'Quelle difficulté ?',diff:[['Très facile','Horizontal et vertical'],['Facile','Avec diagonales'],['Un peu corsé','Dans tous les sens']],mystery:'Mode mystère : ne pas montrer la liste, seulement un tiret par lettre',
+s3_h:'Quelle difficulté ?',diff:[['Facile','Horizontal et vertical'],['Moyen','Avec diagonales'],['Corsé','Dans tous les sens'],['Très facile','De gauche à droite, dans l’ordre']],mystery:'Mode mystère : ne pas montrer la liste, seulement un tiret par lettre',
 s4_h:'Qu’est-ce qui apparaît à la fin ?',s4_p:'C’est la surprise qu’on découvre une fois tous les mots trouvés.',msg_l:'Message',msg_ph:'ex. : Veux-tu m’épouser ?',opt:'(facultatif)',
 link_l:'Lien',link_ph:'https://… (affiche un bouton)',btn_l:'Texte du bouton',btn_ph:'Ouvrir',sign_l:'De',sign_ph:'Ton prénom',head_l:'Titre',head_def:'Un message pour toi',
 link_h:'Ajoute un bouton sous ton message, par exemple vers ton invitation, une playlist ou une photo.',sign_h:'Affiché comme « De … » au-dessus de la grille et sous ton message.',head_h:'Si tu le laisses vide, il affichera « {d} ».',gif_l:'Ajoute un GIF',gif_h:'Choisis un GIF qui apparaîtra avec ton message.',gif_go:'✨ Ajouter un GIF',gif_ph:'Chercher des GIFs',gif_s:'Chercher',gif_rm:'Retirer le GIF',gif_busy:'Les GIFs font une petite pause. Réessaie dans un moment.',gif_err:'Impossible de charger les GIFs pour l’instant.',gif_none:'Aucun GIF trouvé. Essaie un autre mot.',more:'Plus : lien, prénom, titre',msg_h:'Si tu le laisses vide, tes mots cachés s’affichent comme message.',intro_l:'Phrase d’accroche',intro_ph:'Devine quoi…',intro_hint:'Une phrase qu’on lit en premier : dans ton message WhatsApp et au-dessus de la grille.',intros:['Je voulais juste te dire…','J’ai une question pour toi…','Il fallait vraiment que je te dise…'],words_l:'Mots à trouver',peek:'Bloqué ? Touche un mot pour le voir.',copymsg:'Copier le message',pv:'Aperçu · essaie-le',shuffle:'Mélanger les lettres',empty_sub:'Ta grille apparaîtra ici',empty_ov:'Ajoute un mot pour commencer',
@@ -391,7 +392,7 @@ pt:{intro_h:'Esconda uma mensagem num caça-palavras.',intro_p:'Quatro passos r�
 s1_h:'Suas palavras',s1_p:'Exemplo: {ex}',ex:'EU · TE · AMO',add:'+ Adicionar outra palavra',word:'Palavra {n}',rm:'Remover palavra',
 werr_short:'Use pelo menos 2 letras.',werr_long:'São {n} letras. Use no máximo {max} ou divida em duas palavras.',
 s2_h:'Escolha um visual',themes:['Meia-noite','Amor','Festa','Casamento','Pôr do sol'],
-s3_h:'Qual a dificuldade?',diff:[['Bem fácil','Horizontal e vertical'],['Fácil','Com diagonais'],['Um desafio','Em qualquer direção']],mystery:'Modo mistério: não mostrar a lista, só um espaço para cada letra',
+s3_h:'Qual a dificuldade?',diff:[['Fácil','Horizontal e vertical'],['Médio','Com diagonais'],['Difícil','Em qualquer direção'],['Bem fácil','Da esquerda para a direita, em ordem']],mystery:'Modo mistério: não mostrar a lista, só um espaço para cada letra',
 s4_h:'O que aparece no final?',s4_p:'É a surpresa que a pessoa vê quando encontra todas as palavras.',msg_l:'Mensagem',msg_ph:'ex.: Quer casar comigo?',opt:'(opcional)',
 link_l:'Link',link_ph:'https://… (mostra um botão)',btn_l:'Texto do botão',btn_ph:'Abrir',sign_l:'De',sign_ph:'Seu nome',head_l:'Título',head_def:'Você recebeu um recado',
 link_h:'Adiciona um botão abaixo da sua mensagem, por exemplo para o seu convite, uma playlist ou uma foto.',sign_h:'Aparece como “De …” acima do caça-palavras e abaixo da sua mensagem.',head_h:'Se deixar vazio, vai aparecer “{d}”.',gif_l:'Adicione um GIF',gif_h:'Escolha um GIF que aparece junto com a sua mensagem.',gif_go:'✨ Adicionar um GIF',gif_ph:'Buscar GIFs',gif_s:'Buscar',gif_rm:'Remover GIF',gif_busy:'Os GIFs estão dando uma pausa. Tente de novo daqui a pouco.',gif_err:'Não foi possível carregar os GIFs agora.',gif_none:'Nenhum GIF encontrado. Tente outra palavra.',more:'Mais: link, nome, título',msg_h:'Se deixar vazio, suas palavras escondidas aparecem como mensagem.',intro_l:'Frase de abertura',intro_ph:'Adivinha…',intro_hint:'Uma frase que a pessoa lê primeiro: na sua mensagem de WhatsApp e acima do caça-palavras.',intros:['Só queria te dizer…','Tenho uma pergunta pra você…','Precisava muito te contar…'],words_l:'Palavras para achar',peek:'Travou? Toque numa palavra para espiar.',copymsg:'Copiar mensagem',pv:'Prévia · experimente',shuffle:'Embaralhar letras',empty_sub:'Seu caça-palavras aparece aqui',empty_ov:'Adicione uma palavra para começar',
@@ -404,7 +405,7 @@ it:{intro_h:'Nascondi un messaggio in un crucipuzzle.',intro_p:'Quattro passaggi
 s1_h:'Le tue parole',s1_p:'Esempio: {ex}',ex:'TI · AMO · TANTO',add:'+ Aggiungi un’altra parola',word:'Parola {n}',rm:'Rimuovi parola',
 werr_short:'Usa almeno 2 lettere.',werr_long:'Sono {n} lettere. Massimo {max}, oppure dividila in due parole.',
 s2_h:'Scegli uno stile',themes:['Mezzanotte','Amore','Festa','Matrimonio','Tramonto'],
-s3_h:'Quanto deve essere difficile?',diff:[['Facilissimo','Orizzontale e verticale'],['Facile','Con diagonali'],['Una sfida','In tutte le direzioni']],mystery:'Modalità mistero: non mostrare l’elenco, solo un trattino per ogni lettera',
+s3_h:'Quanto deve essere difficile?',diff:[['Facile','Orizzontale e verticale'],['Medio','Con diagonali'],['Difficile','In tutte le direzioni'],['Facilissimo','Da sinistra a destra, in ordine']],mystery:'Modalità mistero: non mostrare l’elenco, solo un trattino per ogni lettera',
 s4_h:'Cosa appare alla fine?',s4_p:'È la sorpresa che vedranno dopo aver trovato tutte le parole.',msg_l:'Messaggio',msg_ph:'es. Vuoi sposarmi?',opt:'(facoltativo)',
 link_l:'Link',link_ph:'https://… (mostra un pulsante)',btn_l:'Testo del pulsante',btn_ph:'Apri',sign_l:'Da',sign_ph:'Il tuo nome',head_l:'Titolo',head_def:'Hai un messaggio',
 link_h:'Aggiunge un pulsante sotto il tuo messaggio, per esempio al tuo invito, a una playlist o a una foto.',sign_h:'Appare come “Da …” sopra il crucipuzzle e sotto il tuo messaggio.',head_h:'Se lo lasci vuoto, comparirà “{d}”.',gif_l:'Aggiungi una GIF',gif_h:'Scegli una GIF che appare insieme al tuo messaggio.',gif_go:'✨ Aggiungi una GIF',gif_ph:'Cerca GIF',gif_s:'Cerca',gif_rm:'Rimuovi GIF',gif_busy:'Le GIF si stanno prendendo una pausa. Riprova tra poco.',gif_err:'Impossibile caricare le GIF adesso.',gif_none:'Nessuna GIF trovata. Prova un’altra parola.',more:'Altro: link, nome, titolo',msg_h:'Se lo lasci vuoto, le tue parole nascoste appariranno come messaggio.',intro_l:'Frase d’apertura',intro_ph:'Indovina un po’…',intro_hint:'Una frase che leggono per prima: nel tuo messaggio WhatsApp e sopra il crucipuzzle.',intros:['Volevo solo dirti…','Ho una domanda per te…','Dovevo proprio dirti…'],words_l:'Parole da trovare',peek:'Bloccato? Tocca una parola per sbirciarla.',copymsg:'Copia messaggio',pv:'Anteprima · provala',shuffle:'Mescola le lettere',empty_sub:'Qui apparirà il tuo crucipuzzle',empty_ov:'Aggiungi una parola per iniziare',
@@ -483,13 +484,15 @@ const THEMES=[
  {id:'wedding',col:['#a8834a','#8a9fb3','#c97b84','#9b7bb0','#c99a5b','#6b7f99']},
  {id:'sunset',col:['#4b1f7a','#e5383b','#1d4e89','#c2185b','#7b2cbf','#0a9396']}
 ];
-/* v2 = smallest grid the words allow (super easy & easy); v1 kept so old links look the same */
+/* v2 = smallest grid the words allow (easy & medium); v1 kept so old links look the same */
 const DIFF2=[{k:1.1,pad:0,min:4},{k:1.25,pad:0,min:4}];
 const DIFF=[
  {dirs:[[0,1],[1,0]],k:1.4,pad:0,min:5},
  {dirs:[[0,1],[1,0],[1,1]],k:1.9,pad:1,min:6},
- {dirs:[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]],k:2.5,pad:2,min:8}
+ {dirs:[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]],k:2.5,pad:2,min:8},
+ {dirs:[[0,1]],ordered:true,min:5} /* super easy: left to right, one word per row, in message order */
 ];
+const DIFF_ORDER=[3,0,1,2]; /* how the levels are shown: Super easy, Easy, Medium, Tricky */
 const BASE='ABCDEFGHIKLMNOPRSTUWY';
 const MAXW=6,MAXL=10;
 const norm=w=>w.toUpperCase().replace(/[^\p{L}]/gu,'');
@@ -504,6 +507,16 @@ function build(ws,seed,dl,v){
   const extra=[...new Set(ws.join(''))].filter(c=>!BASE.includes(c)).join('');
   const FILL=BASE+extra;
   let N=Math.min(12,Math.max(Lv.min,Math.max(...ws.map(w=>w.length))+Lv.pad,Math.ceil(Math.sqrt(ws.join('').length*Lv.k))));
+  if(Lv.ordered){
+    N=Math.min(12,Math.max(Lv.min,ws.length,...ws.map(w=>w.length)));
+    const g=Array.from({length:N},()=>Array(N).fill('')),pos=[];
+    /* pick ws.length different rows, keep them top-to-bottom so the words read in order */
+    const rows=[...Array(N).keys()];for(let i=N-1;i>0;i--){const j=R()*(i+1)|0;[rows[i],rows[j]]=[rows[j],rows[i]]}
+    const use=rows.slice(0,ws.length).sort((a,b)=>a-b);
+    ws.forEach((w,i)=>{const r=use[i],c=R()*(N-w.length+1)|0;pos[i]=[];for(let j=0;j<w.length;j++){g[r][c+j]=w[j];pos[i].push([r,c+j])}});
+    for(const row of g)for(let c=0;c<N;c++)if(!row[c])row[c]=FILL[R()*FILL.length|0];
+    return{N,g,pos};
+  }
   const tries=v>=2?25:12;
   for(let a=0;a<12*tries;a++){
     if(a&&a%tries===0&&N<12)N++;
@@ -603,16 +616,16 @@ function confetti(COL){
 }
 
 /* ---------- creator ---------- */
-let seed=Math.random()*1e9|0,theme=0,diff=1;
+let seed=Math.random()*1e9|0,theme=0,diff=0;
 const F=id=>$('#'+id);
 function drawPickers(){
   $('#themes').innerHTML=THEMES.map((x,i)=>`<button type="button" class="sw t-${x.id}" data-i="${i}" aria-pressed="${i===theme}"><span class="mini"><i>N</i><i class="a">O</i><i>T</i></span>${esc(T('themes')[i])}</button>`).join('');
-  $('#diff').innerHTML=T('diff').map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===diff}">${esc(x[0])}<small>${esc(x[1])}</small></button>`).join('');
+  $('#diff').innerHTML=DIFF_ORDER.map(i=>{const x=T('diff')[i];return `<button type="button" data-i="${i}" aria-pressed="${i===diff}">${esc(x[0])}<small>${esc(x[1])}</small></button>`}).join('');
 }
 function drawIntros(){$('#ichips').innerHTML=T('intros').map(x=>`<button type="button">${esc(x)}</button>`).join('')}
 $('#ichips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F('intro').value=b.textContent;changed()});
 function setTheme(i){theme=+i;$('#themes').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===theme));$('#pv').className='t-'+THEMES[theme].id}
-function setDiff(i){diff=+i;$('#diff').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===diff))}
+function setDiff(i){diff=+i;$('#diff').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===diff))}
 $('#themes').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setTheme(b.dataset.i);changed()}});
 $('#diff').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setDiff(b.dataset.i);changed()}});
 
@@ -658,7 +671,7 @@ let tm;function changed(){
 }
 function resetForm(){
   $('#form').reset();$('#wl').innerHTML='';for(let i=0;i<3;i++)addRow();
-  seed=Math.random()*1e9|0;gifs=[];$('#gifPick').hidden=true;$('#gifGrid').innerHTML='';gifUI();$('#more').open=false;setTheme(0);setDiff(1);changed();
+  seed=Math.random()*1e9|0;gifs=[];$('#gifPick').hidden=true;$('#gifGrid').innerHTML='';gifUI();$('#more').open=false;setTheme(0);setDiff(0);changed();
 }
 $('#form').addEventListener('input',e=>{if(e.target.id!=='gifQ')changed()});
 $('#lang').addEventListener('change',e=>{lang=e.target.value;try{localStorage.setItem('ygan-lang',lang)}catch(_){}applyLang()});
